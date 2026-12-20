@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="SignalDesk — an AI trading agent that reads market news, trends, deals, earnings, macro and AI news, then ranks what to buy, watch, or avoid.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f1a'/%3E%3Cpolyline points='5,22 12,14 17,18 27,7' fill='none' stroke='%232ee6a8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>SignalDesk — AI Trading Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b13; --bg2:#0a0f1a; --panel:#0e1524; --panel2:#111a2e; --line:#1c2942; --line2:#26365a;
+  --ink:#eef3fb; --muted:#9db0cc; --faint:#6b7f9e;
+  --green:#2ee6a8; --green-dim:#0d2b21; --amber:#ffb224; --amber-dim:#2e2208;
+  --red:#ff5d6c; --red-dim:#2e1116; --blue:#4da3ff; --blue-dim:#0e2138;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button,input,select{min-height:40px;font:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* ticker */
+.tickerbar{background:#05080f;border-bottom:1px solid var(--line);min-height:46px}
+.tradingview-widget-container{width:100%}
+.widget-fallback{color:var(--faint);font-size:13px;padding:14px 4px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(7,11,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:9px 11px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--ink);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:11px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#04241a}
+.btn.primary:hover{background:#54f0bc}
+
+/* hero */
+.hero{padding:52px 0 34px;background:radial-gradient(900px 420px at 85% -80px,rgba(46,230,168,.12),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(77,163,255,.10),transparent 55%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:7px 13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,230,168,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:-.03em;margin:20px 0 16px;max-width:15.5em}
+.hero h1 .g{color:var(--green)} .hero h1 .a{color:var(--amber)} .hero h1 .r{color:var(--red)}
+.hero p.lede{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:46em;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.feeds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.feed b{display:block;font-size:15px;margin-bottom:3px}
+.feed span{color:var(--muted);font-size:13.5px}
+.feed .ico{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:13px;font-weight:600;letter-spacing:.05em}
+
+/* sections */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0}
+.sec-head p{color:var(--muted);margin:0;max-width:44em}
+.datepill{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--amber);background:var(--amber-dim);border:1px solid #4a380e;border-radius:999px;padding:7px 13px;white-space:normal}
+.note{color:var(--faint);font-size:13.5px;margin:10px 0 0}
+
+/* buy cards */
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card.top{border-color:#1d4d3a}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.rank{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--faint);font-size:14px;padding-top:4px}
+.ticker{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.company{color:var(--muted);font-size:13.5px}
+.price{margin-left:auto;text-align:right}
+.price b{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600}
+.price span{display:block;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 11px;margin:8px 0 12px}
+.badge.buy{background:var(--green-dim);color:var(--green);border:1px solid #1d4d3a}
+.badge.dip{background:var(--blue-dim);color:var(--blue);border:1px solid #1e3f66}
+.badge.watch{background:var(--amber-dim);color:var(--amber);border:1px solid #4a380e}
+.badge.avoid{background:var(--red-dim);color:var(--red);border:1px solid #571f28}
+.card p.thesis{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;border-top:1px solid var(--line);padding-top:14px}
+.spec span{display:block;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.spec b{font-family:"IBM Plex Mono",monospace;font-size:14.5px;font-weight:600}
+.spec b.bad{color:var(--red)} .spec b.good{color:var(--green)}
+.watch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.watch-grid .card{padding:18px}
+.watch-grid .ticker{font-size:21px}
+.watch-grid p{color:var(--muted);font-size:14px;margin:0}
+
+/* allocation */
+.alloc{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.alloc h3{margin:0 0 4px;font-size:17px}
+.alloc p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.alloc-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line2)}
+.alloc-bar div{display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:#04120c;min-width:0;white-space:nowrap;overflow:hidden}
+.alloc-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;color:var(--muted);font-size:13.5px}
+.alloc-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:7px;vertical-align:-1px}
+
+/* chart */
+.symbols{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.sym{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;min-height:42px}
+.sym:hover{color:var(--ink);border-color:var(--line2)}
+.sym.active{background:var(--green);border-color:var(--green);color:#04241a}
+.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:560px}
+#tv-chart{height:100%;width:100%}
+
+/* calculator */
+.calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:20px}
+label.field{display:block;margin-bottom:16px}
+label.field span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+label.field input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:16px}
+label.field input:focus{border-color:var(--green);outline:none}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.out{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:15px}
+.out span{display:block;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.out b{font-family:"IBM Plex Mono",monospace;font-size:clamp(18px,2.6vw,24px);font-weight:600;color:var(--green)}
+.out.warn b{color:var(--amber)}
+.calc-msg{color:var(--red);font-size:14px;min-height:21px;margin:12px 0 0}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px;display:flex;gap:11px}
+.rules li:last-child{border-bottom:0}
+.rules b{color:var(--ink)}
+.rules .n{font-family:"IBM Plex Mono",monospace;color:var(--green);font-weight:600;flex:none}
+
+/* deals */
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.deal .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.deal h3{margin:8px 0 8px;font-size:19px;letter-spacing:-.015em}
+.deal p{color:var(--muted);font-size:14.5px;margin:0}
+.deal .signal{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.deal .signal b{color:var(--green)} .deal .signal b.warn{color:var(--amber)} .deal .signal b.bad{color:var(--red)}
+
+/* widgets */
+.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.widget-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.widget-card h3{margin:0 0 4px;font-size:17px}
+.widget-card>p{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.widget-card .tradingview-widget-container{height:480px}
+.widget-card.wide{grid-column:1/-1}
+.widget-card.wide .tradingview-widget-container{height:520px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.step .when{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:13px;font-weight:600}
+.step h3{margin:8px 0 7px;font-size:17px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+.watchlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.watchlist span{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted)}
+
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .cols{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+footer p{color:var(--faint);font-size:13px;max-width:62em;margin:8px 0}
+footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
+
+@media (max-width:900px){
+  .feeds,.steps{grid-template-columns:1fr 1fr}
+  .buy-grid,.deal-grid,.widget-grid,.calc-grid{grid-template-columns:1fr}
+  .watch-grid{grid-template-columns:1fr}
+  .chart-box{height:460px}
+  nav.main{order:3;width:100%;margin-left:0}
+  .datepill{margin-left:0}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 15px}
+  .feeds,.steps,.calc-fields{grid-template-columns:1fr}
+  .calc-out{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .chart-box{height:420px}
+  .widget-card .tradingview-widget-container{height:440px}
+  .hero{padding-top:36px}
+  .alloc-bar div{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- Live ticker tape -->
+<div class="tickerbar">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"AMEX:SPY","title":"SPY"},{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NASDAQ:MSFT","title":"MSFT"},{"proName":"NASDAQ:AVGO","title":"AVGO"},{"proName":"NASDAQ:GOOGL","title":"GOOGL"},{"proName":"NASDAQ:META","title":"META"},{"proName":"NASDAQ:AMZN","title":"AMZN"},{"proName":"NASDAQ:CRWD","title":"CRWD"},{"proName":"NASDAQ:PANW","title":"PANW"},{"proName":"NYSE:NET","title":"NET"},{"proName":"NASDAQ:TSLA","title":"TSLA"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+    </script>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="SignalDesk home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="3,17 9,10 13,13 21,4" stroke="#2ee6a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="4" r="2" fill="#2ee6a8"/></svg>
+      </span>
+      <span>SignalDesk<small>AI Trading Agent</small></span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#buy-list">Buy list</a>
+      <a href="#chart">Chart</a>
+      <a href="#calculator">Position size</a>
+      <a href="#deals">Deals &amp; AI</a>
+      <a href="#news">News</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <button class="btn" id="downloadBtn" type="button">Download site (.html)</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Agent scanning markets</span>
+      <h1>Know what to <span class="g">buy</span>, what to <span class="a">watch</span>, and what to <span class="r">avoid</span> — before the bell.</h1>
+      <p class="lede">SignalDesk reads market news, index and sector trends, upcoming deals, earnings, macro data, and AI news around the clock — then turns it into a ranked buy list with entry zones, targets, invalidation levels, and position sizes. No hype, no “guaranteed” calls.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#buy-list">See today’s ranked buy list</a>
+        <a class="btn" href="#calculator">Size a position</a>
+      </div>
+      <div class="feeds">
+        <div class="feed"><span class="ico">NEWS + TRENDS</span><b>What’s moving, and why</b><span>Index/sector momentum, volume confirmation, analyst actions, SEC filings and insider moves.</span></div>
+        <div class="feed"><span class="ico">DEALS + AI</span><b>Catalysts before they price in</b><span>M&amp;A, AI contracts, chip and data-center deals, index additions, model launches, capex signals.</span></div>
+        <div class="feed"><span class="ico">MACRO + EARNINGS</span><b>The calendar that moves price</b><span>Fed, CPI/PCE, jobs, yields — plus earnings dates and guidance risk on every name you hold.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buy list -->
+  <section id="buy-list">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Ranked buy suggestions</h2>
+          <p>Every call carries an entry plan, a target, a level that proves it wrong, and a maximum size — so a wrong call stays small.</p>
+        </div>
+        <span class="datepill">Weekend sample · Dec 19, 2026 · Friday close</span>
+      </div>
+      <p class="note">Prices below are the Friday close from the Dec 19, 2026 weekend brief. The market was closed — <strong>re-check live prices before acting</strong>. Research only, not financial advice, and no returns are guaranteed.</p>
+
+      <div class="buy-grid">
+        <article class="card top">
+          <div class="card-head">
+            <span class="rank">#1</span>
+            <div><div class="ticker">NVDA</div><div class="company">NVIDIA · AI accelerators</div></div>
+            <div class="price"><b>$141.22</b><span>Fri close</span></div>
+          </div>
+          <span class="badge buy">Buy in stages</span>
+          <p class="thesis">Well below its $243.37 52-week high after the AI selloff, and rated undervalued against a ~$250 fair value. Don’t chase a Monday gap — stage in.</p>
+          <div class="specs">
+            <div class="spec"><span>Entry</span><b>⅓ now · add low-$130s</b></div>
+            <div class="spec"><span>Target range</span><b class="good">$231–248</b></div>
+            <div class="spec"><span>Invalidation</span><b class="bad">Below ~$123</b></div>
+            <div class="spec"><span>Max size</span><b>Up to 20%, staged</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="rank">#2</span>
+            <div><div class="ticker">MSFT</div><div class="company">Microsoft · core AI / cloud</div></div>
+            <div class="price"><b>$452.15</b><span>Fri close</span></div>
+          </div>
+          <span class="badge buy">Buy — core holding</span>
+          <p class="thesis">The lower-risk way to own AI: diversified cloud and software cash flows, trading well under its $559.15 high and a ~$600 fair-value estimate.</p>
+          <div class="specs">
+            <div class="spec"><span>Entry</span><b>Staged · add on dips</b></div>
+            <div class="spec"><span>Target</span><b class="good">~$600</b></div>
+            <div class="spec"><span>Invalidation</span><b class="bad">Below ~$420</b></div>
+            <div class="spec"><span>Max size</span><b>Up to 20%</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="rank">#3</span>
+            <div><div class="ticker">AVGO</div><div class="company">Broadcom · custom AI chips</div></div>
+            <div class="price"><b>$391.05</b><span>Fri close</span></div>
+          </div>
+          <span class="badge dip">Buy on dip</span>
+          <p class="thesis">Custom AI silicon for hyperscalers is the thesis, and consensus targets sit near $515–519 — but it already ran +11.5% in five sessions. Wait for the pullback.</p>
+          <div class="specs">
+            <div class="spec"><span>Entry zone</span><b>$360–375</b></div>
+            <div class="spec"><span>Target range</span><b class="good">~$515–519</b></div>
+            <div class="spec"><span>Invalidation</span><b class="bad">Below ~$350</b></div>
+            <div class="spec"><span>Max size</span><b>Up to 15%</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="rank">#4</span>
+            <div><div class="ticker">QQQ / SPY</div><div class="company">Nasdaq-100 / S&amp;P 500 ETFs</div></div>
+            <div class="price"><b>Base</b><span>Index core</span></div>
+          </div>
+          <span class="badge buy">Buy — portfolio base</span>
+          <p class="thesis">So the whole account isn’t a bet on two or three AI names. This is the “sleep well” part of the portfolio that the single-stock picks sit on top of.</p>
+          <div class="specs">
+            <div class="spec"><span>Entry</span><b>Regular staged buys</b></div>
+            <div class="spec"><span>Role</span><b class="good">Diversified core</b></div>
+            <div class="spec"><span>Invalidation</span><b class="bad">Rebalance, don’t panic-sell</b></div>
+            <div class="spec"><span>Max size</span><b>~30%</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="watch-grid">
+        <article class="card">
+          <div class="ticker">CRWD</div>
+          <span class="badge watch">Watch — don’t chase</span>
+          <p>CrowdStrike closed at $255.14, already +117% year-to-date. Great company, extreme valuation, bad chase price. Wait for a real dip.</p>
+        </article>
+        <article class="card">
+          <div class="ticker">PANW</div>
+          <span class="badge watch">Watch — don’t chase</span>
+          <p>Palo Alto Networks at $487.45 sits near its $503.50 high despite the AI-security deal news. Let it pull back before sizing in.</p>
+        </article>
+        <article class="card">
+          <div class="ticker">MU</div>
+          <span class="badge avoid">Avoid chasing</span>
+          <p>Micron fell 6%+ after earnings — the market is punishing AI names whose guidance is merely “good enough.” Let it stabilize first.</p>
+        </article>
+      </div>
+
+      <div class="alloc">
+        <h3>Example allocation for a trading pot</h3>
+        <p>Illustrative sizing from the Dec 19 brief — scale it to your own capital and risk level with the calculator below.</p>
+        <div class="alloc-bar" role="img" aria-label="Allocation: 30 percent QQQ or SPY, 20 percent NVDA staged, 20 percent MSFT, 15 percent AVGO, 15 percent cash for dips">
+          <div style="width:30%;background:#4da3ff">QQQ/SPY 30%</div>
+          <div style="width:20%;background:#2ee6a8">NVDA 20%</div>
+          <div style="width:20%;background:#7ee8c7">MSFT 20%</div>
+          <div style="width:15%;background:#ffb224">AVGO 15%</div>
+          <div style="width:15%;background:#5b6f8f;color:#eef3fb">Cash 15%</div>
+        </div>
+        <div class="alloc-legend">
+          <span><i style="background:#4da3ff"></i>Index base</span>
+          <span><i style="background:#2ee6a8"></i>NVDA, staged entries</span>
+          <span><i style="background:#7ee8c7"></i>MSFT core</span>
+          <span><i style="background:#ffb224"></i>AVGO on dip</span>
+          <span><i style="background:#5b6f8f"></i>Cash held for dips</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart -->
+  <section id="chart">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Live chart</h2>
+          <p>Check the live price against the entry zone before you act. Switch symbols to inspect any name on the list.</p>
+        </div>
+      </div>
+      <div class="symbols" role="group" aria-label="Chart symbol">
+        <button class="sym active" type="button" data-symbol="NASDAQ:NVDA">NVDA</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:MSFT">MSFT</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:AVGO">AVGO</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:QQQ">QQQ</button>
+        <button class="sym" type="button" data-symbol="AMEX:SPY">SPY</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:CRWD">CRWD</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:PANW">PANW</button>
+        <button class="sym" type="button" data-symbol="NYSE:NET">NET</button>
+        <button class="sym" type="button" data-symbol="NASDAQ:TSLA">TSLA</button>
+      </div>
+      <div class="chart-box"><div id="tv-chart"><p class="widget-fallback" style="padding:20px">Loading live chart… If it doesn’t appear, check your connection — the chart streams from TradingView.</p></div></div>
+      <p class="note">Chart and quotes by TradingView. Exchange data may be delayed depending on your plan — confirm the executable price with your broker.</p>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Position-size calculator</h2>
+          <p>Decide the loss first, then let the math set the share count. Enter your capital, risk per trade, entry, and stop.</p>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="card">
+          <div class="calc-fields">
+            <label class="field"><span>Capital ($)</span><input id="cap" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+            <label class="field"><span>Risk per trade (%)</span><input id="riskPct" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+            <label class="field"><span>Entry price ($)</span><input id="entry" type="number" inputmode="decimal" min="0" step="any" value="141.22"></label>
+            <label class="field"><span>Stop / invalidation ($)</span><input id="stop" type="number" inputmode="decimal" min="0" step="any" value="123"></label>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div class="out warn"><span>Risk amount</span><b id="outRisk">—</b></div>
+            <div class="out"><span>Shares to buy</span><b id="outShares">—</b></div>
+            <div class="out"><span>Position value</span><b id="outValue">—</b></div>
+          </div>
+          <p class="calc-msg" id="calcMsg" role="alert"></p>
+          <p class="note">Pre-filled with the NVDA sample: $141.22 entry, ~$123 invalidation. Whole shares only, rounded down so risk never exceeds your limit.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px;font-size:17px">Risk rules the agent enforces</h3>
+          <ul class="rules">
+            <li><span class="n">01</span><span><b>Stage entries.</b> Thirds, not all-in — especially into a Monday gap after a hot Friday.</span></li>
+            <li><span class="n">02</span><span><b>Every buy has an invalidation.</b> If price closes through it, the thesis is wrong; exit and reassess.</span></li>
+            <li><span class="n">03</span><span><b>Cap single names.</b> Even the top pick stays at or below its stated maximum size.</span></li>
+            <li><span class="n">04</span><span><b>Keep dip cash.</b> Roughly 15% uninvested so pullbacks are opportunities, not margin calls.</span></li>
+            <li><span class="n">05</span><span><b>Never chase extended names.</b> CRWD and PANW stay on Watch until price comes to you.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals & AI signals -->
+  <section id="deals">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Deals &amp; AI signals</h2>
+          <p>The catalysts behind this week’s list — and the warning sign that keeps sizing honest.</p>
+        </div>
+        <span class="datepill">From the Dec 19, 2026 brief</span>
+      </div>
+      <div class="deal-grid">
+        <article class="card deal">
+          <span class="tag" style="color:var(--green)">AI infrastructure deal</span>
+          <h3>Cloudflare lands an $8.6B AI CPU deal</h3>
+          <p>A multi-billion-dollar AI compute commitment signals that inference spending is broadening beyond GPUs — bullish for the AI infrastructure stack and names supplying it.</p>
+          <p class="signal">Signal: <b>NET on the watchlist</b> — wait for a constructive entry rather than chasing the headline spike.</p>
+        </article>
+        <article class="card deal">
+          <span class="tag" style="color:var(--green)">M&amp;A · AI security</span>
+          <h3>Palo Alto Networks to buy Clutch Security</h3>
+          <p>The acquisition targets AI-agent access mapping — security for the agent era. Cybersecurity jumped on the news, with CrowdStrike and Zscaler up nearly 6% and Palo Alto 4%+.</p>
+          <p class="signal">Signal: <b class="warn">Sector momentum, extended prices</b> — CRWD/PANW stay Watch until they pull back.</p>
+        </article>
+        <article class="card deal">
+          <span class="tag" style="color:var(--amber)">Index flow watch</span>
+          <h3>Anthropic joining the Nasdaq-100</h3>
+          <p>Index inclusion forces passive funds to buy, and in thin holiday trading those flows can exaggerate moves across QQQ and large AI constituents into Monday’s open.</p>
+          <p class="signal">Signal: <b class="warn">Expect gap risk</b> — another reason NVDA entries are staged, not chased.</p>
+        </article>
+        <article class="card deal">
+          <span class="tag" style="color:var(--red)">Risk sign</span>
+          <h3>Micron fell 6%+ despite earnings</h3>
+          <p>When a memory-chip bellwether drops hard on “good enough” guidance, positioning is crowded and expectations are priced for perfection across AI hardware.</p>
+          <p class="signal">Signal: <b class="bad">Avoid chasing MU</b> — let it base, and keep stops tight on AI beta.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News / overview / calendar -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Live market feed</h2>
+          <p>The same streams the agent reads: headlines, index overview, and the US economic calendar.</p>
+        </div>
+      </div>
+      <div class="widget-grid">
+        <div class="widget-card">
+          <h3>Market news</h3>
+          <p>Latest stock-market headlines, updated live.</p>
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+            {"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}
+            </script>
+          </div>
+        </div>
+        <div class="widget-card">
+          <h3>Market overview</h3>
+          <p>Indices, stocks, futures, forex and crypto at a glance.</p>
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+            {"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","largeChartUrl":"","isTransparent":true,"showSymbolLogo":true,"showFloatingTooltip":false,"width":"100%","height":"100%","plotLineColorGrowing":"rgba(46,230,168,1)","plotLineColorFalling":"rgba(255,93,108,1)","gridLineColor":"rgba(38,54,90,0.4)","scaleFontColor":"rgba(157,176,204,1)","belowLineFillColorGrowing":"rgba(46,230,168,0.12)","belowLineFillColorFalling":"rgba(255,93,108,0.12)","belowLineFillColorGrowingBottom":"rgba(46,230,168,0)","belowLineFillColorFallingBottom":"rgba(255,93,108,0)","symbolActiveColor":"rgba(46,230,168,0.12)","tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},{"s":"FOREXCOM:DJI","d":"Dow 30"},{"s":"INDEX:VIX","d":"VIX"}],"originalTitle":"Indices"},{"title":"Watchlist","symbols":[{"s":"NASDAQ:NVDA","d":"NVIDIA"},{"s":"NASDAQ:MSFT","d":"Microsoft"},{"s":"NASDAQ:AVGO","d":"Broadcom"},{"s":"NASDAQ:CRWD","d":"CrowdStrike"},{"s":"NASDAQ:PANW","d":"Palo Alto Networks"},{"s":"NYSE:NET","d":"Cloudflare"}],"originalTitle":"Watchlist"}]}
+            </script>
+          </div>
+        </div>
+        <div class="widget-card wide">
+          <h3>US economic calendar</h3>
+          <p>Fed decisions, CPI/PCE, jobs and other releases that can reprice the whole list.</p>
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+            {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us"}
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>How the agent works</h2>
+          <p>Near-realtime scans on a fixed rhythm — quiet unless something material changes. All times Central.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="when">SUN · EVENING</span><h3>Week-ahead brief</h3><p>Earnings, deals, AI events and the macro calendar for the coming week, with a refreshed buy watchlist.</p></div>
+        <div class="step"><span class="when">WEEKDAYS · ~7:30 AM CT</span><h3>Pre-market brief</h3><p>Overnight news, futures, gaps and catalysts — and the ranked Buy / Buy-on-dip / Watch / Avoid list for the open.</p></div>
+        <div class="step"><span class="when">8:30 AM–3:00 PM CT · HOURLY</span><h3>Intraday scans</h3><p>Hourly checks during market hours. You only hear from the agent when a setup triggers or a catalyst hits.</p></div>
+        <div class="step"><span class="when">WEEKDAYS · ~3:15 PM CT</span><h3>Close recap</h3><p>What moved, whether entries/targets/stops were hit, an honest scorecard of past calls, and tomorrow’s list.</p></div>
+      </div>
+      <p class="note" style="margin-top:22px">Default watchlist — tell the agent your tickers, capital and risk level to tune it:</p>
+      <div class="watchlist" aria-label="Default watchlist">
+        <span>SPY</span><span>QQQ</span><span>NVDA</span><span>MSFT</span><span>GOOGL</span><span>META</span><span>AMZN</span><span>AVGO</span><span>AMD</span><span>MU</span><span>ORCL</span><span>CRWD</span><span>PANW</span><span>NET</span><span>TSLA</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <span class="brand">SignalDesk — AI Trading Agent</span>
+      <p><strong>Disclaimer:</strong> SignalDesk is a research tool. It does not place trades, and nothing on this site is personalized financial advice or a recommendation to buy or sell any security. Prices and news may be delayed; always verify live prices, earnings dates and corporate actions with your broker before trading. Trading involves substantial risk of loss, including possible loss of principal. Past signals do not guarantee future results. The ranked list shown is a dated sample brief (Dec 19, 2026) — re-check current data before acting on any of it.</p>
+      <p>Market data, charts and news widgets by TradingView.</p>
+    </div>
+    <button class="btn" id="downloadBtn2" type="button">Download this site (.html)</button>
+  </div>
+</footer>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Live chart with symbol switching ---- */
+  var chartEl = document.getElementById("tv-chart");
+  function loadChart(symbol){
+    if (typeof TradingView === "undefined") {
+      chartEl.innerHTML = '<p class="widget-fallback" style="padding:20px">Live chart unavailable right now — the TradingView script could not load. Check your connection and reload.</p>';
+      return;
+    }
+    chartEl.innerHTML = "";
+    new TradingView.widget({
+      container_id: "tv-chart",
+      autosize: true,
+      symbol: symbol,
+      interval: "D",
+      timezone: "America/Chicago",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      backgroundColor: "rgba(14,21,36,1)",
+      gridColor: "rgba(38,54,90,0.35)",
+      hide_side_toolbar: false,
+      allow_symbol_change: true,
+      studies: ["STD;EMA"],
+      support_host: "https://www.tradingview.com"
+    });
+  }
+  var symButtons = document.querySelectorAll(".sym");
+  symButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      symButtons.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      loadChart(btn.getAttribute("data-symbol"));
+    });
+  });
+  loadChart("NASDAQ:NVDA");
+
+  /* ---- Position-size calculator ---- */
+  var cap = document.getElementById("cap"),
+      riskPct = document.getElementById("riskPct"),
+      entry = document.getElementById("entry"),
+      stop = document.getElementById("stop"),
+      outRisk = document.getElementById("outRisk"),
+      outShares = document.getElementById("outShares"),
+      outValue = document.getElementById("outValue"),
+      msg = document.getElementById("calcMsg");
+
+  function money(n){
+    return "$" + n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function calc(){
+    var c = parseFloat(cap.value), r = parseFloat(riskPct.value),
+        e = parseFloat(entry.value), s = parseFloat(stop.value);
+    msg.textContent = "";
+    if (!(c > 0) || !(r > 0) || !(e > 0) || !(s >= 0)) {
+      outRisk.textContent = outShares.textContent = outValue.textContent = "—";
+      msg.textContent = "Enter a capital amount, risk %, entry price and stop price above zero.";
+      return;
+    }
+    if (s >= e) {
+      outRisk.textContent = outShares.textContent = outValue.textContent = "—";
+      msg.textContent = "Stop must be below the entry price for a long position — check your invalidation level.";
+      return;
+    }
+    var riskAmt = c * r / 100;
+    var perShare = e - s;
+    var shares = Math.floor(riskAmt / perShare);
+    var value = shares * e;
+    outRisk.textContent = money(riskAmt);
+    outShares.textContent = shares.toLocaleString("en-US");
+    outValue.textContent = money(value);
+    if (shares === 0) {
+      msg.textContent = "Risk budget is too small for even one share at this stop distance — widen the risk % or pick a tighter stop.";
+    } else if (value > c) {
+      msg.textContent = "Heads up: position value exceeds your capital — that would require margin. Consider fewer shares.";
+    }
+  }
+  [cap, riskPct, entry, stop].forEach(function(el){
+    el.addEventListener("input", calc);
+  });
+  calc();
+
+  /* ---- Download this page as a standalone HTML file ---- */
+  function downloadSite(){
+    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    var blob = new Blob([html], {type: "text/html"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "signaldesk.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  var d1 = document.getElementById("downloadBtn");
+  var d2 = document.getElementById("downloadBtn2");
+  if (d1) d1.addEventListener("click", downloadSite);
+  if (d2) d2.addEventListener("click", downloadSite);
+})();
+</script>
+</body>
+</html>

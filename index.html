@@ -305,7 +305,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       <div class="sec-head">
         <div>
           <h2>Ask the agent</h2>
-          <p>Type any stock — “What’s the current status of NVDA?” or “Should I buy Tesla?” — and get its status, the agent’s suggestion, entry plan, target and invalidation, with its live chart and news loaded beside the answer.</p>
+          <p>Type any stock — US or Indian, ticker or company name, any case: “hcl”, “What’s the current status of NVDA?”, “Should I buy Tesla?”, “infosys status?” — and get its status and the agent’s suggestion, with its live chart and news loaded beside the answer.</p>
         </div>
         <span class="datepill">Brief: Dec 19, 2026 · Live chart &amp; news per stock</span>
       </div>
@@ -322,12 +322,13 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
             <button class="chip" type="button">What’s the current status of NVDA?</button>
             <button class="chip" type="button">Should I buy MSFT?</button>
             <button class="chip" type="button">AVGO entry?</button>
+            <button class="chip" type="button">HCL status?</button>
             <button class="chip" type="button">What should I buy today?</button>
             <button class="chip" type="button">Market status today?</button>
           </div>
           <form class="chat-form" id="chatForm">
             <label class="sr-only" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask about a stock</label>
-            <input id="chatInput" type="text" autocomplete="off" placeholder="Ask about a stock — e.g. status of TSLA?" maxlength="200">
+            <input id="chatInput" type="text" autocomplete="off" placeholder="Ask about a stock — e.g. hcl, nvda, infosys?" maxlength="200">
             <button class="btn primary" type="submit" id="chatSend">Ask</button>
           </form>
         </div>
@@ -335,7 +336,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
           <h3 id="liveTitle">Live status</h3>
           <p id="liveSub">Ask about a stock and its live price chart and latest news will load here — that’s the current price; the brief price in the answer is dated.</p>
           <div id="liveBody">
-            <div class="live-empty">No stock loaded yet.<br>Try “NVDA”, “Should I buy Apple?” or any ticker like PLTR.</div>
+            <div class="live-empty">No stock loaded yet.<br>Try “hcl”, “NVDA”, “Should I buy Apple?” or any ticker like PLTR.</div>
           </div>
         </div>
       </div>
@@ -802,33 +803,98 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     AAPL:{name:"Apple", tv:"NASDAQ:AAPL", note:"No ranked call in the latest brief. Quality compounder, but the agent’s current buy list favours NVDA/MSFT/AVGO plus the index base."}
   };
 
+  /* Indian (NSE) names: not covered by the US brief, so no ranked call —
+     the agent says so, loads the live NSE chart/news, and gives the
+     checklist to evaluate it. NSE prices are in INR. */
+  var INDIA = {
+    HCLTECH:{name:"HCLTech", tv:"NSE:HCLTECH", note:"HCLTech (HCL Technologies) is an Indian IT-services company listed on the NSE."},
+    TCS:{name:"Tata Consultancy Services", tv:"NSE:TCS", note:"TCS is India’s largest IT-services company, listed on the NSE."},
+    INFY:{name:"Infosys", tv:"NSE:INFY", note:"Infosys is an Indian IT-services company listed on the NSE (prices in INR); its ADR also trades in the US as NASDAQ:INFY in USD. The live panel loads the NSE listing."},
+    WIPRO:{name:"Wipro", tv:"NSE:WIPRO", note:"Wipro is an Indian IT-services company listed on the NSE."},
+    RELIANCE:{name:"Reliance Industries", tv:"NSE:RELIANCE", note:"Reliance Industries is an Indian conglomerate spanning energy, telecom (Jio) and retail, listed on the NSE."},
+    HDFCBANK:{name:"HDFC Bank", tv:"NSE:HDFCBANK", note:"HDFC Bank is a large Indian private-sector bank listed on the NSE."},
+    ICICIBANK:{name:"ICICI Bank", tv:"NSE:ICICIBANK", note:"ICICI Bank is a large Indian private-sector bank listed on the NSE."},
+    SBIN:{name:"State Bank of India", tv:"NSE:SBIN", note:"State Bank of India (SBI) is India’s largest public-sector bank, listed on the NSE."},
+    TATAMOTORS:{name:"Tata Motors", tv:"NSE:TATAMOTORS", note:"Tata Motors is an Indian automaker listed on the NSE."},
+    ITC:{name:"ITC", tv:"NSE:ITC", note:"ITC is an Indian FMCG conglomerate listed on the NSE."},
+    BHARTIARTL:{name:"Bharti Airtel", tv:"NSE:BHARTIARTL", note:"Bharti Airtel is an Indian telecom operator listed on the NSE."}
+  };
+
+  /* Company-name aliases, all case-insensitive. Order in the question —
+     not list order — decides which stock is answered first. */
   var ALIASES = [
     [/\bnvidia\b/i,"NVDA"],[/\bmicrosoft\b/i,"MSFT"],[/\bbroadcom\b/i,"AVGO"],
     [/\bnasdaq(?:-?100)?\b/i,"QQQ"],[/\bs\s?&\s?p\s?500\b/i,"SPY"],
     [/\b(google|alphabet)\b/i,"GOOGL"],[/\bmeta\b/i,"META"],[/\bamazon\b/i,"AMZN"],
     [/\bmicron\b/i,"MU"],[/\boracle\b/i,"ORCL"],[/\bcrowdstrike\b/i,"CRWD"],
     [/\bpalo\s?alto\b/i,"PANW"],[/\bcloudflare\b/i,"NET"],[/\btesla\b/i,"TSLA"],
-    [/\bapple\b/i,"AAPL"]
+    [/\bapple\b/i,"AAPL"],
+    [/\bhcl\s?tech(?:nologies)?\b/i,"HCLTECH"],[/\bhcl\b/i,"HCLTECH"],
+    [/\btata\s+consultancy\b/i,"TCS"],
+    [/\binfosys\b/i,"INFY"],[/\bwipro\b/i,"WIPRO"],
+    [/\breliance\b/i,"RELIANCE"],
+    [/\bhdfc\s?bank\b/i,"HDFCBANK"],[/\bhdfc\b/i,"HDFCBANK"],
+    [/\bicici\s?bank\b/i,"ICICIBANK"],[/\bicici\b/i,"ICICIBANK"],
+    [/\bstate\s+bank(?:\s+of\s+india)?\b/i,"SBIN"],[/\bsbi\b/i,"SBIN"],
+    [/\btata\s?motors\b/i,"TATAMOTORS"],
+    [/\bbharti\s?airtel\b/i,"BHARTIARTL"],[/\bairtel\b/i,"BHARTIARTL"],[/\bbharti\b/i,"BHARTIARTL"]
   ];
-  var KNOWN = Object.keys(KB).concat(Object.keys(WATCH));
-  var STOPWORDS = {WHAT:1,SHOULD:1,STATUS:1,CURRENT:1,PRICE:1,TODAY:1,MARKET:1,STOCK:1,STOCKS:1,BUY:1,SELL:1,HOLD:1,ENTRY:1,TARGET:1,ABOUT:1,PLEASE:1,THINK:1,GOOD:1,BEST:1,WHEN:1,HOW:1,WHY:1,AND:1,THE:1,FOR:1,YOU:1,ARE:1,IS:1,IT:1,ME:1,MY:1,OF:1,ON:1,IN:1,TO:1,A:1,I:1,VS:1};
+  var KNOWN = Object.keys(KB).concat(Object.keys(WATCH)).concat(Object.keys(INDIA));
+
+  /* Question/greeting words stripped before treating what remains as a
+     ticker or company query. If nothing remains, there is no stock in
+     the question — the agent asks for one instead of guessing. */
+  var STOPWORDS = {};
+  ("what whats is are was were the a an current status of should i buy sell hold price stock stocks share shares " +
+   "suggestion suggestions tell me about how doing today please give analysis analyse analyze target entry and or for to in on at " +
+   "it its this that you your yours think good best when why can could would do does did will vs versus compare comparison between " +
+   "recommend recommendation advice view opinion update latest news chart check show get want know invest investment investing " +
+   "trading trade now tomorrow week day market index indices overall hello hi hey thanks thank morning afternoon evening " +
+   "agent help question explain meaning define long short worth safe risk risks").split(" ")
+   .forEach(function(w){ STOPWORDS[w] = 1; });
 
   function findTickers(q){
-    var found = [];
-    function add(t){ if (found.indexOf(t) === -1) found.push(t); }
-    ALIASES.forEach(function(pair){ if (pair[0].test(q)) add(pair[1]); });
+    var matches = []; /* {ticker, index} in question order */
+    function add(t, index){
+      for (var i = 0; i < matches.length; i++){
+        if (matches[i].ticker === t){
+          if (index < matches[i].index) matches[i].index = index;
+          return;
+        }
+      }
+      matches.push({ticker:t, index:index});
+    }
+    ALIASES.forEach(function(pair){
+      var m = pair[0].exec(q);
+      if (m) add(pair[1], m.index);
+    });
     var upper = q.toUpperCase();
     KNOWN.forEach(function(t){
-      if (new RegExp("(^|[^A-Z])" + t + "([^A-Z]|$)").test(upper)) add(t);
+      var m = new RegExp("(^|[^A-Z0-9])" + t + "([^A-Z0-9]|$)").exec(upper);
+      if (m) add(t, m.index + m[1].length);
     });
-    if (found.length) return found;
-    var dollar = q.match(/\$([A-Za-z]{1,5})\b/);
-    if (dollar) return [dollar[1].toUpperCase()];
-    var tokens = q.match(/\b[A-Z]{1,5}\b/g) || [];
-    for (var i = 0; i < tokens.length; i++){
-      if (!STOPWORDS[tokens[i]]) return [tokens[i]];
+    if (matches.length){
+      matches.sort(function(a, b){ return a.index - b.index; });
+      return matches.map(function(m){ return m.ticker; });
     }
-    return [];
+    var dollar = q.match(/\$([A-Za-z]{1,12})\b/);
+    if (dollar) return [dollar[1].toUpperCase()];
+    /* Unknown ticker/company, any case: strip question words and treat
+       the remaining 1–12-letter word(s) as the query itself, so the
+       answer is always about what was asked — never a default stock. */
+    var words = q.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/)
+      .filter(function(w){ return w && !STOPWORDS[w] && !/^\d+$/.test(w); });
+    if (!words.length) return [];
+    if (words.some(function(w){ return w.length > 12; })) return [];
+    return [words.slice(0, 3).join(" ").toUpperCase()];
+  }
+
+  function infoFor(ticker){
+    return KB[ticker] || WATCH[ticker] || INDIA[ticker] || null;
+  }
+  function tvFor(ticker){
+    var info = infoFor(ticker);
+    return info ? info.tv : ticker.replace(/\s+/g, "");
   }
 
   function esc(s){
@@ -892,7 +958,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
   }
 
   function stockAnswer(ticker){
-    var k = KB[ticker], w = WATCH[ticker];
+    var k = KB[ticker], w = WATCH[ticker], ind = INDIA[ticker];
     if (k){
       loadLive(ticker, k.tv, k.name);
       var html =
@@ -936,8 +1002,31 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       wireActions(addAgent(html2), ticker, w);
       return;
     }
-    /* Unknown ticker */
-    loadLive(ticker, ticker, ticker);
+    if (ind){
+      loadLive(ticker, ind.tv, ind.name);
+      var htmlIn =
+        '<div class="answer-title"><span class="ticker">' + esc(ind.name) + '</span>' +
+        '<span class="badge watch">Watch — no call in current brief</span></div>' +
+        '<p><strong>' + esc(ind.name) + ' (' + esc(ind.tv) + ') — status:</strong> ' + esc(ind.note) +
+        ' The agent’s ' + BRIEF_DATE + ' brief covers its US watchlist (NVDA, MSFT, AVGO, QQQ/SPY and peers), so there is no ranked Buy/Watch/Avoid call on ' + esc(ind.name) + ' yet — I won’t invent one. Its live NSE chart and news are loaded in the panel; NSE prices are in <strong>INR (₹)</strong>.</p>' +
+        '<div class="answer-rows">' +
+        row("Brief coverage", "Not in the " + BRIEF_DATE + " US brief — no entry/target/invalidation call yet") +
+        row("Live price", "See the panel — NSE listing, priced in INR (₹)") +
+        row("1 · Trend", "Is it above its rising 50/200-day averages, or falling into support?") +
+        row("2 · Earnings", "When does it report, and is guidance rising or being cut?") +
+        row("3 · Valuation", "What multiple are you paying vs. its history and Indian peers?") +
+        row("4 · Catalyst", "Deal wins, sector momentum, results or policy — or just a headline spike?") +
+        row("Entry plan", "None until a trigger fires — then staged entries with an invalidation level set before buying") +
+        row("Next step", "Check the live chart trend and latest headlines in the panel, size any trade with the calculator, and ask again after the next brief") +
+        '</div>' +
+        '<div class="answer-actions"><button type="button" data-act="chart">Open ' + esc(ind.name) + ' live chart</button></div>' +
+        '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>';
+      wireActions(addAgent(htmlIn), ticker, ind);
+      return;
+    }
+    /* Unknown ticker/company: answer about exactly what was asked. */
+    var symbol = ticker.replace(/\s+/g, "");
+    loadLive(ticker, symbol, ticker);
     var html3 =
       '<div class="answer-title"><span class="ticker">' + esc(ticker) + '</span>' +
       '<span class="badge watch">Not in current brief</span></div>' +
@@ -952,7 +1041,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       '</div>' +
       '<div class="answer-actions"><button type="button" data-act="chart">Open ' + esc(ticker) + ' live chart</button></div>' +
       '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>';
-    wireActions(addAgent(html3), ticker, {tv:ticker});
+    wireActions(addAgent(html3), ticker, {tv:symbol});
   }
 
   function wireActions(node, ticker, info){
@@ -1013,6 +1102,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       row("Status", "“What’s the current status of NVDA?”") +
       row("Suggestion", "“Should I buy MSFT?” or “Should I buy Tesla?”") +
       row("Entry plan", "“AVGO entry?”") +
+      row("Indian stocks", "“hcl” or “What is the status of Infosys?” — live NSE chart/news (INR) plus a checklist") +
       row("Any ticker", "“PLTR” — I’ll load its live chart/news and a checklist") +
       row("Buy list", "“What should I buy today?”") +
       row("Market", "“Market status today?”") +
@@ -1020,25 +1110,37 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
   }
 
+  function summaryFor(ticker){
+    var k = KB[ticker], w = WATCH[ticker], ind = INDIA[ticker];
+    if (k) return k.status + " · brief " + k.price + " · entry: " + k.entry + " · target " + k.target + " · max " + k.size;
+    if (w) return "Watch — no buy call yet · " + w.note;
+    if (ind) return "Watch — no call in the current US brief · " + ind.tv + ", prices in INR · check trend vs 50/200 DMA, earnings/guidance and valuation before any entry";
+    return "Not in the current brief/watchlist · run the trend/earnings/valuation/catalyst checklist against its live chart and news";
+  }
+
   function answer(q){
     var tickers = findTickers(q);
     var lower = q.toLowerCase();
-    if (tickers.length >= 2 && KB[tickers[0]] && KB[tickers[1]]){
-      var a = KB[tickers[0]], b = KB[tickers[1]];
-      loadLive(tickers[0], a.tv, a.name);
+    /* A named stock always wins: "should I buy hcl?" is about HCL, never
+       the ranked list and never a default stock. Buy-today/market
+       intents only apply when no stock was named. */
+    if (tickers.length >= 2){
+      var first = infoFor(tickers[0]);
+      loadLive(tickers[0], tvFor(tickers[0]), first ? first.name : tickers[0]);
       addAgent(
-        '<p><strong>' + tickers[0] + ' vs ' + tickers[1] + '</strong> — both from the ' + BRIEF_DATE + ' brief:</p>' +
+        '<p><strong>' + esc(tickers[0]) + ' vs ' + esc(tickers[1]) + '</strong> — from the ' + BRIEF_DATE + ' brief where covered:</p>' +
         '<div class="answer-rows">' +
-        row(tickers[0], a.status + " · brief " + a.price + " · entry: " + a.entry + " · target " + a.target + " · max " + a.size) +
-        row(tickers[1], b.status + " · brief " + b.price + " · entry: " + b.entry + " · target " + b.target + " · max " + b.size) +
+        row(tickers[0], summaryFor(tickers[0])) +
+        row(tickers[1], summaryFor(tickers[1])) +
         '</div>' +
-        '<p>Ask about either one alone for the full catalyst/risk breakdown. ' + tickers[0] + '’s live chart and news are in the panel.</p>' +
+        '<p>Ask about either one alone for the full breakdown. ' + esc(tickers[0]) + '’s live chart and news are in the panel.</p>' +
         '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
       return;
     }
     if (tickers.length >= 1){ stockAnswer(tickers[0]); return; }
     if (/\b(buy|best|recommend|suggestion|picks?|invest)\b/.test(lower)){ rankedAnswer(); return; }
     if (/\b(market|index|indices|overall)\b/.test(lower)){ marketAnswer(); return; }
+    /* No stock detected: clarify with examples — never guess one. */
     helpAnswer();
   }
 
@@ -1066,7 +1168,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     chip.addEventListener("click", function(){ ask(chip.textContent); });
   });
 
-  addAgent('<p><strong>Hi — I’m the SignalDesk Agent.</strong> Ask me the current status of any stock and whether the brief suggests buying, watching, or avoiding it — for example <strong>“What’s the current status of NVDA?”</strong> or tap a question below. I’ll load that stock’s live chart and news beside my answer.</p>' +
+  addAgent('<p><strong>Hi — I’m the SignalDesk Agent.</strong> Ask me the current status of any stock — US or Indian, ticker or company name, any case, like <strong>“hcl”</strong>, <strong>“nvda”</strong> or <strong>“What is the status of Infosys?”</strong> — or tap a question below. I’ll answer about that stock and load its live chart and news beside my answer.</p>' +
     '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
 
   /* ---- Download this page as a standalone HTML file ---- */

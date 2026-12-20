@@ -88,6 +88,66 @@ section{padding:44px 0 8px}
 .badge.dip{background:var(--blue-dim);color:var(--blue);border:1px solid #1e3f66}
 .badge.watch{background:var(--amber-dim);color:var(--amber);border:1px solid #4a380e}
 .badge.avoid{background:var(--red-dim);color:var(--red);border:1px solid #571f28}
+.badge.nocall{background:#1a2438;color:var(--muted);border:1px solid var(--line2)}
+
+/* browse by category */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.cat-tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px}
+.cat-tab:hover{color:var(--ink);border-color:var(--line2)}
+.cat-tab.active{background:var(--green);border-color:var(--green);color:#04241a}
+.cat-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.cat-search{flex:1 1 260px;min-width:0;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:12px 14px;font-size:16px}
+.cat-search:focus{border-color:var(--green);outline:none}
+.cat-search::placeholder{color:var(--faint)}
+.cat-count{color:var(--faint);font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+.cat-desc{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:16px}
+.stock-card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--ink);font:inherit;width:100%}
+.stock-card:hover{border-color:var(--green)}
+.stock-card .sc-top{display:flex;align-items:center;gap:10px}
+.stock-card .sc-ticker{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.stock-card .badge{margin:0 0 0 auto;font-size:10.5px;padding:4px 9px;white-space:nowrap}
+.stock-card .sc-name{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+.stock-card .sc-sector{display:inline-block;margin-top:11px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.stock-card .sc-ask{display:block;margin-top:11px;color:var(--green);font-size:13px;font-weight:600}
+.cat-empty{border:1px dashed var(--line2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--faint);background:var(--bg2);margin-top:16px}
+@media (max-width:560px){.stock-grid{grid-template-columns:1fr 1fr;gap:10px}.stock-card{padding:13px}.stock-card .sc-ticker{font-size:17px}.stock-card .badge{font-size:9.5px;padding:3px 7px}}
+
+/* chat session controls + history */
+.chat-head{flex-wrap:wrap}
+.chat-controls{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chat-controls button{background:var(--panel);border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
+.chat-controls button:hover{color:var(--ink);border-color:var(--green)}
+.chat-controls button:disabled{opacity:.45;cursor:default}
+.history-panel{border-bottom:1px solid var(--line);background:var(--bg2);padding:14px 18px}
+.history-panel[hidden]{display:none}
+.history-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.history-head b{font-size:14.5px}
+.history-head span{color:var(--faint);font-size:12.5px}
+.history-head button{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:34px}
+.history-head button:hover{color:var(--red);border-color:var(--red)}
+.history-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.history-item{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.history-item .hi-main{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;padding:2px 0;font:inherit}
+.history-item .hi-title{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item .hi-meta{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+.history-item .hi-del{flex:none;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:15px;line-height:1}
+.history-item .hi-del:hover{color:var(--red);border-color:var(--red)}
+.history-empty{color:var(--faint);font-size:13.5px;padding:8px 2px}
+.chat-ended{margin:0 18px 14px;border:1px solid var(--line2);background:var(--bg2);border-radius:12px;padding:16px;text-align:center}
+.chat-ended[hidden]{display:none}
+.chat-ended b{display:block;font-size:15px;margin-bottom:4px}
+.chat-ended p{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.cat-answer-list{display:flex;flex-direction:column}
+.cat-answer-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cat-answer-row .ca-ticker{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink);min-width:74px}
+.cat-answer-row .ca-name{color:var(--muted);font-size:13.5px;flex:1;min-width:0}
+.cat-answer-row .badge{margin:0;font-size:10.5px;padding:4px 9px;white-space:nowrap}
+.answer-cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.answer-cat-chips button{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:38px;font-family:"IBM Plex Mono",monospace}
+.answer-cat-chips button:hover{border-color:var(--green);color:var(--green)}
+@media (max-width:560px){.chat-controls{margin-left:0;width:100%}.chat-controls button{flex:1}.history-panel{padding:12px 14px}.chat-ended{margin:0 14px 12px}.cat-answer-row .ca-ticker{min-width:62px}}
+
 .card p.thesis{color:var(--muted);font-size:14.5px;margin:0 0 16px}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;border-top:1px solid var(--line);padding-top:14px}
 .spec span{display:block;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
@@ -274,6 +334,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     </a>
     <nav class="main" aria-label="Sections">
       <a href="#ask">Ask agent</a>
+      <a href="#categories">Categories</a>
       <a href="#buy-list">Buy list</a>
       <a href="#chart">Chart</a>
       <a href="#calculator">Position size</a>
@@ -281,7 +342,6 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       <a href="#news">News</a>
       <a href="#how">How it works</a>
     </nav>
-    <button class="btn" id="downloadBtn" type="button">Download site (.html)</button>
   </div>
 </header>
 
@@ -295,7 +355,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       <div class="hero-cta">
         <a class="btn primary" href="#ask">Ask the agent about a stock</a>
         <a class="btn" href="#buy-list">See today’s ranked buy list</a>
-        <a class="btn" href="#calculator">Size a position</a>
+        <a class="btn" href="#categories">Browse by category</a>
       </div>
       <div class="feeds">
         <div class="feed"><span class="ico">NEWS + TRENDS</span><b>What’s moving, and why</b><span>Index/sector momentum, volume confirmation, analyst actions, SEC filings and insider moves.</span></div>
@@ -311,7 +371,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       <div class="sec-head">
         <div>
           <h2>Ask the agent</h2>
-          <p>Type any stock — US or Indian, ticker or company name, any case: “hcl”, “What’s the current status of NVDA?”, “Should I buy Tesla?”, “infosys status?” — and get its status and the agent’s suggestion, with its live chart and news loaded beside the answer.</p>
+          <p>Type any stock — US or Indian, ticker or company name, any case: “hcl”, “What’s the current status of NVDA?”, “Should I buy Tesla?”, “infosys status?” — or ask by category, like “show finance stocks”. You’re not limited to the default watchlist: browse <a href="#categories" style="color:var(--green)">categories below</a> or ask about any ticker.</p>
         </div>
         <span class="datepill">Brief: Dec 19, 2026 · Live chart &amp; news per stock</span>
       </div>
@@ -322,8 +382,22 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polyline points="3,17 9,10 13,13 21,4" stroke="#2ee6a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="4" r="2" fill="#2ee6a8"/></svg>
             </span>
             <div><b>SignalDesk Agent</b><span><span class="dot" aria-hidden="true"></span> Reads the latest brief + live market feed</span></div>
+            <div class="chat-controls">
+              <button type="button" id="historyBtn" aria-expanded="false" aria-controls="chatHistory">History</button>
+              <button type="button" id="newChatBtn">New chat</button>
+              <button type="button" id="endChatBtn">End chat</button>
+            </div>
+          </div>
+          <div class="history-panel" id="chatHistory" hidden>
+            <div class="history-head"><b>Chat history</b><span>Saved on this device</span><button type="button" id="clearHistoryBtn">Clear all history</button></div>
+            <div class="history-list" id="historyList"></div>
           </div>
           <div class="chat-msgs" id="chatMsgs" aria-live="polite" aria-label="Conversation with the SignalDesk agent"></div>
+          <div class="chat-ended" id="chatEnded" hidden>
+            <b>Chat ended</b>
+            <p>This conversation is saved in History. Start a new chat to ask about another stock.</p>
+            <button class="btn primary" type="button" id="startNewChatBtn">Start new chat</button>
+          </div>
           <div class="chips" aria-label="Example questions">
             <button class="chip" type="button">What’s the current status of NVDA?</button>
             <button class="chip" type="button">Should I buy MSFT?</button>
@@ -331,6 +405,8 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
             <button class="chip" type="button">HCL status?</button>
             <button class="chip" type="button">What should I buy today?</button>
             <button class="chip" type="button">Market status today?</button>
+            <button class="chip" type="button">Show finance stocks</button>
+            <button class="chip" type="button">Healthcare stocks</button>
           </div>
           <form class="chat-form" id="chatForm">
             <label class="sr-only" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask about a stock</label>
@@ -346,6 +422,28 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Browse by category -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Browse by category</h2>
+          <p>Like Robinhood lists — pick a category, tap any stock, and the agent answers about that stock with its live chart and news. Badges show the agent’s stance where the latest brief has a call; “No call yet” means no invented target — just the live panel and a checklist.</p>
+        </div>
+        <span class="datepill">84 stocks · 10 categories</span>
+      </div>
+      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Stock categories"></div>
+      <div class="cat-tools">
+        <label class="sr-only" for="catSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search stocks by ticker or company name</label>
+        <input class="cat-search" id="catSearch" type="search" autocomplete="off" placeholder="Search any stock — ticker or name">
+        <span class="cat-count" id="catCount" aria-live="polite"></span>
+      </div>
+      <p class="cat-desc" id="catDesc"></p>
+      <div class="stock-grid" id="stockGrid"></div>
+      <div class="cat-empty" id="catEmpty" hidden>No stock matches that search. Try a ticker like JPM or a name like Visa — or just ask the agent above, it can look up any ticker.</div>
     </div>
   </section>
 
@@ -634,7 +732,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
         <div class="step"><span class="when">8:30 AM–3:00 PM CT · HOURLY</span><h3>Intraday scans</h3><p>Hourly checks during market hours. You only hear from the agent when a setup triggers or a catalyst hits.</p></div>
         <div class="step"><span class="when">WEEKDAYS · ~3:15 PM CT</span><h3>Close recap</h3><p>What moved, whether entries/targets/stops were hit, an honest scorecard of past calls, and tomorrow’s list.</p></div>
       </div>
-      <p class="note" style="margin-top:22px">Default watchlist — tell the agent your tickers, capital and risk level to tune it:</p>
+      <p class="note" style="margin-top:22px">The brief’s core watchlist — but you’re not limited to it. Browse the <a href="#categories" style="color:var(--green)">categories above</a> or ask the agent about any ticker, US or Indian:</p>
       <div class="watchlist" aria-label="Default watchlist">
         <span>SPY</span><span>QQQ</span><span>NVDA</span><span>MSFT</span><span>GOOGL</span><span>META</span><span>AMZN</span><span>AVGO</span><span>AMD</span><span>MU</span><span>ORCL</span><span>CRWD</span><span>PANW</span><span>NET</span><span>TSLA</span>
       </div>
@@ -649,7 +747,6 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       <p><strong>Disclaimer:</strong> SignalDesk is a research tool. It does not place trades, and nothing on this site is personalized financial advice or a recommendation to buy or sell any security. Prices and news may be delayed; always verify live prices, earnings dates and corporate actions with your broker before trading. Trading involves substantial risk of loss, including possible loss of principal. Past signals do not guarantee future results. The ranked list shown is a dated sample brief (Dec 19, 2026) — re-check current data before acting on any of it.</p>
       <p>Market data, charts and news widgets by TradingView.</p>
     </div>
-    <button class="btn" id="downloadBtn2" type="button">Download this site (.html)</button>
   </div>
 </footer>
 
@@ -826,6 +923,96 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     BHARTIARTL:{name:"Bharti Airtel", tv:"NSE:BHARTIARTL", note:"Bharti Airtel is an Indian telecom operator listed on the NSE."}
   };
 
+
+  /* Robinhood-style category catalog: browsing is not limited to the
+     brief watchlist. Only KB names carry a ranked call; every other
+     stock here is "No call yet" + checklist + live panel — no invented
+     prices or targets. India entries keep their NSE symbol (BSE embed
+     + fallback links are handled in loadLive). */
+  var CATALOG = {
+    AAPL:{name:"Apple",sector:"Technology"}, NVDA:{name:"NVIDIA",sector:"AI · Chips"},
+    TSLA:{name:"Tesla",sector:"Consumer · EV"}, AMZN:{name:"Amazon",sector:"Consumer · Cloud"},
+    META:{name:"Meta Platforms",sector:"AI · Social"}, MSFT:{name:"Microsoft",sector:"AI · Cloud"},
+    GOOGL:{name:"Alphabet (Google)",sector:"AI · Search"}, AMD:{name:"AMD",sector:"AI · Chips"},
+    NFLX:{name:"Netflix",sector:"Consumer · Streaming"}, PLTR:{name:"Palantir",sector:"AI · Software"},
+    AVGO:{name:"Broadcom",sector:"AI · Chips"}, SMCI:{name:"Super Micro Computer",sector:"AI · Servers"},
+    ARM:{name:"Arm Holdings",sector:"AI · Chips"}, MU:{name:"Micron",sector:"AI · Memory"},
+    ORCL:{name:"Oracle",sector:"Technology · Cloud"}, CRM:{name:"Salesforce",sector:"Technology · Software"},
+    ADBE:{name:"Adobe",sector:"Technology · Software"}, NOW:{name:"ServiceNow",sector:"Technology · Software"},
+    INTC:{name:"Intel",sector:"Technology · Chips"},
+    JPM:{name:"JPMorgan Chase",sector:"Finance · Banking"}, BAC:{name:"Bank of America",sector:"Finance · Banking"},
+    GS:{name:"Goldman Sachs",sector:"Finance · Banking"}, MS:{name:"Morgan Stanley",sector:"Finance · Banking"},
+    V:{name:"Visa",sector:"Finance · Payments"}, MA:{name:"Mastercard",sector:"Finance · Payments"},
+    PYPL:{name:"PayPal",sector:"Finance · Payments"}, COIN:{name:"Coinbase",sector:"Finance · Crypto"},
+    HOOD:{name:"Robinhood",sector:"Finance · Brokerage"}, SCHW:{name:"Charles Schwab",sector:"Finance · Brokerage"},
+    UNH:{name:"UnitedHealth",sector:"Healthcare · Insurance"}, LLY:{name:"Eli Lilly",sector:"Healthcare · Pharma"},
+    JNJ:{name:"Johnson & Johnson",sector:"Healthcare · Pharma"}, ABBV:{name:"AbbVie",sector:"Healthcare · Pharma"},
+    MRK:{name:"Merck",sector:"Healthcare · Pharma"}, PFE:{name:"Pfizer",sector:"Healthcare · Pharma"},
+    TMO:{name:"Thermo Fisher",sector:"Healthcare · Life sciences"}, AMGN:{name:"Amgen",sector:"Healthcare · Biotech"},
+    ISRG:{name:"Intuitive Surgical",sector:"Healthcare · Devices"}, CVS:{name:"CVS Health",sector:"Healthcare · Pharmacy"},
+    COST:{name:"Costco",sector:"Consumer · Retail"}, WMT:{name:"Walmart",sector:"Consumer · Retail"},
+    HD:{name:"Home Depot",sector:"Consumer · Retail"}, MCD:{name:"McDonald's",sector:"Consumer · Restaurants"},
+    NKE:{name:"Nike",sector:"Consumer · Apparel"}, SBUX:{name:"Starbucks",sector:"Consumer · Restaurants"},
+    DIS:{name:"Disney",sector:"Consumer · Media"},
+    XOM:{name:"Exxon Mobil",sector:"Energy · Oil & gas"}, CVX:{name:"Chevron",sector:"Energy · Oil & gas"},
+    COP:{name:"ConocoPhillips",sector:"Energy · Oil & gas"}, SLB:{name:"SLB",sector:"Energy · Oilfield services"},
+    EOG:{name:"EOG Resources",sector:"Energy · Oil & gas"}, MPC:{name:"Marathon Petroleum",sector:"Energy · Refining"},
+    NEE:{name:"NextEra Energy",sector:"Energy · Utilities"}, PLUG:{name:"Plug Power",sector:"Energy · Hydrogen"},
+    ENPH:{name:"Enphase Energy",sector:"Energy · Solar"}, FSLR:{name:"First Solar",sector:"Energy · Solar"},
+    CRWD:{name:"CrowdStrike",sector:"Cybersecurity"}, PANW:{name:"Palo Alto Networks",sector:"Cybersecurity"},
+    ZS:{name:"Zscaler",sector:"Cybersecurity"}, FTNT:{name:"Fortinet",sector:"Cybersecurity"},
+    NET:{name:"Cloudflare",sector:"Cybersecurity · Cloud"}, OKTA:{name:"Okta",sector:"Cybersecurity · Identity"},
+    S:{name:"SentinelOne",sector:"Cybersecurity"}, CYBR:{name:"CyberArk",sector:"Cybersecurity · Identity"},
+    HCLTECH:{name:"HCLTech",sector:"India · IT services",tv:"NSE:HCLTECH"},
+    TCS:{name:"Tata Consultancy Services",sector:"India · IT services",tv:"NSE:TCS"},
+    INFY:{name:"Infosys",sector:"India · IT services",tv:"NSE:INFY"},
+    WIPRO:{name:"Wipro",sector:"India · IT services",tv:"NSE:WIPRO"},
+    RELIANCE:{name:"Reliance Industries",sector:"India · Conglomerate",tv:"NSE:RELIANCE"},
+    HDFCBANK:{name:"HDFC Bank",sector:"India · Banking",tv:"NSE:HDFCBANK"},
+    ICICIBANK:{name:"ICICI Bank",sector:"India · Banking",tv:"NSE:ICICIBANK"},
+    SBIN:{name:"State Bank of India",sector:"India · Banking",tv:"NSE:SBIN"},
+    ITC:{name:"ITC",sector:"India · FMCG",tv:"NSE:ITC"},
+    BHARTIARTL:{name:"Bharti Airtel",sector:"India · Telecom",tv:"NSE:BHARTIARTL"},
+    SPY:{name:"SPDR S&P 500 ETF",sector:"ETF · Index"}, QQQ:{name:"Invesco QQQ (Nasdaq-100)",sector:"ETF · Index"},
+    VOO:{name:"Vanguard S&P 500 ETF",sector:"ETF · Index"}, DIA:{name:"SPDR Dow Jones ETF",sector:"ETF · Index"},
+    IWM:{name:"iShares Russell 2000 ETF",sector:"ETF · Small cap"}, VTI:{name:"Vanguard Total Market ETF",sector:"ETF · Index"},
+    SMH:{name:"VanEck Semiconductor ETF",sector:"ETF · Semiconductors"}, XLK:{name:"Technology Select Sector ETF",sector:"ETF · Technology"},
+    XLF:{name:"Financial Select Sector ETF",sector:"ETF · Finance"}, XLV:{name:"Health Care Select Sector ETF",sector:"ETF · Healthcare"}
+  };
+  var CATEGORIES = [
+    {id:"popular", label:"🔥 Popular", desc:"The most-watched names right now. Tap any stock and the agent answers about it — brief stance where it has one, live chart and news either way.",
+     stocks:["AAPL","NVDA","TSLA","AMZN","META","MSFT","GOOGL","AMD","NFLX","PLTR"]},
+    {id:"ai", label:"🤖 AI", desc:"AI chips, models and infrastructure. NVDA, MSFT and AVGO carry ranked calls in the latest brief; the rest are watch-and-checklist until a trigger fires.",
+     stocks:["NVDA","MSFT","GOOGL","META","AVGO","AMD","PLTR","SMCI","ARM","MU"]},
+    {id:"technology", label:"💻 Technology", desc:"Big tech and enterprise software — the sector that sets the market's tone.",
+     stocks:["AAPL","MSFT","NVDA","AVGO","ORCL","CRM","ADBE","NOW","AMD","INTC"]},
+    {id:"finance", label:"🏦 Finance", desc:"Banks, payments and brokerages. None carry a ranked call in the current brief, so the agent loads the live panel and runs its checklist instead of inventing a target.",
+     stocks:["JPM","BAC","GS","MS","V","MA","PYPL","COIN","HOOD","SCHW"]},
+    {id:"healthcare", label:"🏥 Healthcare", desc:"Pharma, insurers and devices — defensive growth that often moves on trial and guidance news.",
+     stocks:["UNH","LLY","JNJ","ABBV","MRK","PFE","TMO","AMGN","ISRG","CVS"]},
+    {id:"consumer", label:"🛒 Consumer", desc:"Retail, restaurants and brands — where consumer spending shows up first.",
+     stocks:["AMZN","COST","WMT","HD","MCD","NKE","SBUX","NFLX","DIS","TSLA"]},
+    {id:"energy", label:"⚡ Energy", desc:"Oil majors, refiners, utilities and clean energy — priced off commodities and rates as much as earnings.",
+     stocks:["XOM","CVX","COP","SLB","EOG","MPC","NEE","PLUG","ENPH","FSLR"]},
+    {id:"cybersecurity", label:"🛡️ Cybersecurity", desc:"AI-security momentum is real but prices ran hard — CRWD and PANW are Watch (don't chase) in the latest brief.",
+     stocks:["CRWD","PANW","ZS","FTNT","NET","OKTA","S","CYBR"]},
+    {id:"india", label:"🇮🇳 India", desc:"NSE-listed names, priced in INR (₹). The embedded chart tries the BSE equivalent, with TradingView / Google Finance buttons under the panel if the embed is restricted.",
+     stocks:["HCLTECH","TCS","INFY","WIPRO","RELIANCE","HDFCBANK","ICICIBANK","SBIN","ITC","BHARTIARTL"]},
+    {id:"etfs", label:"📈 ETFs & Index", desc:"One-ticket diversification. QQQ/SPY are the brief's ranked portfolio base (~30%); sector ETFs are a way to express a category view without single-stock risk.",
+     stocks:["SPY","QQQ","VOO","DIA","IWM","VTI","SMH","XLK","XLF","XLV"]}
+  ];
+  function categoryById(id){
+    for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i];
+    return null;
+  }
+  /* Agent stance for badges: only brief names have a call. */
+  function stanceFor(ticker){
+    var k = KB[ticker];
+    if (k) return {label: k.cls==="buy" ? "Buy" : k.cls==="dip" ? "Buy on dip" : k.cls==="avoid" ? "Avoid" : "Watch", cls:k.cls};
+    if (WATCH[ticker]) return {label:"Watch", cls:"watch"};
+    return {label:"No call yet", cls:"nocall"};
+  }
+
   /* Company-name aliases, all case-insensitive. Order in the question —
      not list order — decides which stock is answered first. */
   var ALIASES = [
@@ -843,9 +1030,33 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     [/\bicici\s?bank\b/i,"ICICIBANK"],[/\bicici\b/i,"ICICIBANK"],
     [/\bstate\s+bank(?:\s+of\s+india)?\b/i,"SBIN"],[/\bsbi\b/i,"SBIN"],
     [/\btata\s?motors\b/i,"TATAMOTORS"],
-    [/\bbharti\s?airtel\b/i,"BHARTIARTL"],[/\bairtel\b/i,"BHARTIARTL"],[/\bbharti\b/i,"BHARTIARTL"]
+    [/\bbharti\s?airtel\b/i,"BHARTIARTL"],[/\bairtel\b/i,"BHARTIARTL"],[/\bbharti\b/i,"BHARTIARTL"],
+    [/\bnetflix\b/i,"NFLX"],[/\bpalantir\b/i,"PLTR"],[/\bsuper\s?micro\b/i,"SMCI"],
+    [/\barm\s+holdings\b/i,"ARM"],[/\bsalesforce\b/i,"CRM"],[/\badobe\b/i,"ADBE"],
+    [/\bservicenow\b/i,"NOW"],[/\bintel\b/i,"INTC"],
+    [/\bjpmorgan\b/i,"JPM"],[/\bbank\s+of\s+america\b/i,"BAC"],[/\bgoldman(?:\s+sachs)?\b/i,"GS"],
+    [/\bmorgan\s+stanley\b/i,"MS"],[/\bvisa\b/i,"V"],[/\bmastercard\b/i,"MA"],
+    [/\bpaypal\b/i,"PYPL"],[/\bcoinbase\b/i,"COIN"],[/\brobinhood\b/i,"HOOD"],
+    [/\bcharles\s+schwab\b/i,"SCHW"],[/\bschwab\b/i,"SCHW"],
+    [/\bunitedhealth\b/i,"UNH"],[/\beli\s+lilly\b/i,"LLY"],[/\blilly\b/i,"LLY"],
+    [/\bjohnson\s*(?:&|and)\s*johnson\b/i,"JNJ"],[/\babbvie\b/i,"ABBV"],[/\bmerck\b/i,"MRK"],
+    [/\bpfizer\b/i,"PFE"],[/\bthermo\s+fisher\b/i,"TMO"],[/\bamgen\b/i,"AMGN"],
+    [/\bintuitive\s+surgical\b/i,"ISRG"],[/\bcvs\b/i,"CVS"],
+    [/\bcostco\b/i,"COST"],[/\bwalmart\b/i,"WMT"],[/\bhome\s+depot\b/i,"HD"],
+    [/\bmcdonald'?s\b/i,"MCD"],[/\bnike\b/i,"NKE"],[/\bstarbucks\b/i,"SBUX"],[/\bdisney\b/i,"DIS"],
+    [/\bexxon(?:\s+mobil)?\b/i,"XOM"],[/\bchevron\b/i,"CVX"],[/\bconocophillips\b/i,"COP"],
+    [/\bmarathon\s+petroleum\b/i,"MPC"],[/\bnextera\b/i,"NEE"],[/\bplug\s+power\b/i,"PLUG"],
+    [/\benphase\b/i,"ENPH"],[/\bfirst\s+solar\b/i,"FSLR"],
+    [/\bzscaler\b/i,"ZS"],[/\bfortinet\b/i,"FTNT"],[/\bokta\b/i,"OKTA"],
+    [/\bsentinelone\b/i,"S"],[/\bcyberark\b/i,"CYBR"]
   ];
-  var KNOWN = Object.keys(KB).concat(Object.keys(WATCH)).concat(Object.keys(INDIA));
+  /* Bare-ticker scan list. English-word tickers (NOW, COST, ARM, MA…)
+     and single letters (S, V) are excluded so "buy now" or "what's"
+     never resolves to a stock — those resolve by company name or $TICKER. */
+  var NO_BARE_SCAN = {S:1, V:1, NOW:1, COST:1, ARM:1, MA:1, DIS:1, HD:1, MS:1};
+  var KNOWN = Object.keys(KB).concat(Object.keys(WATCH)).concat(Object.keys(INDIA))
+    .concat(Object.keys(CATALOG))
+    .filter(function(t, i, arr){ return arr.indexOf(t) === i && !NO_BARE_SCAN[t]; });
 
   /* Question/greeting words stripped before treating what remains as a
      ticker or company query. If nothing remains, there is no stock in
@@ -856,11 +1067,14 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
    "it its this that you your yours think good best when why can could would do does did will vs versus compare comparison between " +
    "recommend recommendation advice view opinion update latest news chart check show get want know invest investment investing " +
    "trading trade now tomorrow week day market index indices overall hello hi hey thanks thank morning afternoon evening " +
-   "agent help question explain meaning define long short worth safe risk risks").split(" ")
+   "agent help question explain meaning define long short worth safe risk risks " +
+   "show list browse category categories sector sectors finance financial healthcare health tech technology " +
+   "consumer energy cybersecurity cyber security india indian etf etfs popular trending top").split(" ")
    .forEach(function(w){ STOPWORDS[w] = 1; });
 
-  function findTickers(q){
-    var matches = []; /* {ticker, index} in question order */
+  /* Known tickers/companies named in the question, in question order. */
+  function findKnownTickers(q){
+    var matches = [];
     function add(t, index){
       for (var i = 0; i < matches.length; i++){
         if (matches[i].ticker === t){
@@ -879,28 +1093,50 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       var m = new RegExp("(^|[^A-Z0-9])" + t + "([^A-Z0-9]|$)").exec(upper);
       if (m) add(t, m.index + m[1].length);
     });
-    if (matches.length){
-      matches.sort(function(a, b){ return a.index - b.index; });
-      return matches.map(function(m){ return m.ticker; });
-    }
+    matches.sort(function(a, b){ return a.index - b.index; });
+    return matches.map(function(m){ return m.ticker; });
+  }
+  /* Unknown ticker/company, any case: strip question words and treat
+     what remains as the query itself, so the answer is always about
+     what was asked — never a default stock. */
+  function unknownQuery(q){
     var dollar = q.match(/\$([A-Za-z]{1,12})\b/);
-    if (dollar) return [dollar[1].toUpperCase()];
-    /* Unknown ticker/company, any case: strip question words and treat
-       the remaining 1–12-letter word(s) as the query itself, so the
-       answer is always about what was asked — never a default stock. */
+    if (dollar) return dollar[1].toUpperCase();
     var words = q.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/)
       .filter(function(w){ return w && !STOPWORDS[w] && !/^\d+$/.test(w); });
-    if (!words.length) return [];
-    if (words.some(function(w){ return w.length > 12; })) return [];
-    return [words.slice(0, 3).join(" ").toUpperCase()];
+    if (!words.length) return null;
+    if (words.some(function(w){ return w.length > 12; })) return null;
+    return words.slice(0, 3).join(" ").toUpperCase();
+  }
+  /* Category intent, e.g. "show finance stocks", "best AI stocks".
+     Checked only when no stock was named, so ticker parsing wins. */
+  var CATEGORY_INTENTS = [
+    [/cyber\s?security|cyber|security\s+stocks/, "cybersecurity"],
+    [/health\s?care|healthcare|pharma|biotech|medical\s+stocks/, "healthcare"],
+    [/finance|financial|banking|bank\s+stocks/, "finance"],
+    [/\bindia\b|indian\s+stocks|\bnse\b/, "india"],
+    [/\betfs?\b|index\s+funds?/, "etfs"],
+    [/energy|oil\s+stocks|solar\s+stocks|clean\s+energy/, "energy"],
+    [/consumer|retail\s+stocks/, "consumer"],
+    [/artificial\s+intelligence|\bai\s+(stocks|category|sector|names|picks)\b|best\s+ai\b/, "ai"],
+    [/\btech\b|technology/, "technology"],
+    [/popular|trending|most\s+(traded|watched|popular)/, "popular"]
+  ];
+  function findCategory(q){
+    var lower = q.toLowerCase();
+    for (var i=0;i<CATEGORY_INTENTS.length;i++){
+      if (CATEGORY_INTENTS[i][0].test(lower)) return CATEGORY_INTENTS[i][1];
+    }
+    if (/categor|browse\s+stocks|list\s+(all\s+)?stocks|what\s+stocks\s+can/.test(lower)) return "all";
+    return null;
   }
 
   function infoFor(ticker){
-    return KB[ticker] || WATCH[ticker] || INDIA[ticker] || null;
+    return KB[ticker] || WATCH[ticker] || INDIA[ticker] || CATALOG[ticker] || null;
   }
   function tvFor(ticker){
     var info = infoFor(ticker);
-    return info ? info.tv : ticker.replace(/\s+/g, "");
+    return (info && info.tv) ? info.tv : ticker.replace(/\s+/g, "");
   }
 
   function esc(s){
@@ -916,16 +1152,221 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
   var chatForm = document.getElementById("chatForm");
   var chatInput = document.getElementById("chatInput");
 
+  /* ---- Chat sessions: New chat / End chat / History ----
+     Conversations persist on this device (localStorage) so a refresh
+     doesn't lose the current chat; history is capped at 30. */
+  var LS_CURRENT = "signaldesk.chat.current.v1";
+  var LS_HISTORY = "signaldesk.chat.history.v1";
+  var HISTORY_CAP = 30;
+  function freshChat(){
+    return {id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+            title: "New chat", createdAt: Date.now(), updatedAt: Date.now(),
+            ended: false, messages: []};
+  }
+  var currentChat = freshChat();
+  var suppressRecord = false;
+  function storageGet(key){
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+    catch (e) { return null; }
+  }
+  function storageSet(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function cloneChat(chat){ return JSON.parse(JSON.stringify(chat)); }
+  function hasUserMessages(chat){
+    return chat && chat.messages && chat.messages.some(function(m){ return m.role === "user"; });
+  }
+  function persistCurrent(){ storageSet(LS_CURRENT, currentChat); }
+  function loadHistory(){
+    var h = storageGet(LS_HISTORY);
+    return Array.isArray(h) ? h : [];
+  }
+  function saveToHistory(chat){
+    if (!hasUserMessages(chat)) return;
+    var history = loadHistory().filter(function(item){ return item.id !== chat.id; });
+    history.unshift(cloneChat(chat));
+    storageSet(LS_HISTORY, history.slice(0, HISTORY_CAP));
+    renderHistory();
+  }
+  function recordMessage(role, content){
+    if (suppressRecord) return;
+    currentChat.messages.push({role: role, content: content});
+    if (role === "user" && currentChat.title === "New chat"){
+      currentChat.title = content.length > 80 ? content.slice(0, 80) + "…" : content;
+    }
+    currentChat.updatedAt = Date.now();
+    persistCurrent();
+  }
+  function resetLivePanel(){
+    document.getElementById("liveTitle").textContent = "Live status";
+    document.getElementById("liveSub").textContent = "Ask about a stock and its live price chart and latest news will load here — that’s the current price; the brief price in the answer is dated.";
+    document.getElementById("liveBody").innerHTML =
+      '<div class="live-empty">No stock loaded yet.<br>Try “hcl”, “NVDA”, “Should I buy Apple?” or tap a stock in the categories below.</div>';
+  }
+  function showGreeting(){
+    addAgent('<p><strong>Hi — I’m the SignalDesk Agent.</strong> Ask me the current status of any stock — US or Indian, ticker or company name, any case, like <strong>“hcl”</strong>, <strong>“nvda”</strong> or <strong>“JPM”</strong> — ask by category, like <strong>“show finance stocks”</strong>, or tap a question below. I’ll answer about that stock and load its live chart and news beside my answer.</p>' +
+      '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
+  }
+  function applyEndedState(){
+    var ended = !!currentChat.ended;
+    chatInput.disabled = ended;
+    var send = document.getElementById("chatSend");
+    if (send) send.disabled = ended;
+    document.querySelectorAll(".chip").forEach(function(chip){ chip.disabled = ended; });
+    document.getElementById("chatEnded").hidden = !ended;
+    document.getElementById("endChatBtn").disabled = ended;
+    if (ended) chatInput.placeholder = "Chat ended — start a new chat to ask again";
+    else chatInput.placeholder = "Ask about a stock — e.g. hcl, nvda, infosys?";
+  }
+  function startNewChat(){
+    saveToHistory(currentChat);
+    currentChat = freshChat();
+    chatMsgs.innerHTML = "";
+    resetLivePanel();
+    applyEndedState();
+    showGreeting();
+    persistCurrent();
+    renderHistory();
+    scrollChat();
+  }
+  function endChat(){
+    if (currentChat.ended) return;
+    currentChat.ended = true;
+    currentChat.updatedAt = Date.now();
+    saveToHistory(currentChat);
+    persistCurrent();
+    applyEndedState();
+    scrollChat();
+  }
+  function renderMessages(chat){
+    suppressRecord = true;
+    chatMsgs.innerHTML = "";
+    chat.messages.forEach(function(m){
+      var d = document.createElement("div");
+      if (m.role === "user"){ d.className = "msg user"; d.textContent = m.content; }
+      else {
+        d.className = "msg agent"; d.innerHTML = m.content;
+        wireCategoryChips(d);
+        d.querySelectorAll("button[data-act]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            if (btn.getAttribute("data-act") === "chart"){
+              var match = /Open (.+?) live chart/.exec(btn.textContent || "");
+              var t = match ? match[1].trim().toUpperCase() : "";
+              var info = infoFor(t);
+              var symbol = info && info.tv ? info.tv : t;
+              if (/^NSE:/i.test(symbol)) symbol = "BSE:" + symbol.split(":")[1].toUpperCase();
+              if (symbol) loadChart(symbol);
+              document.getElementById("chart").scrollIntoView({behavior:"smooth"});
+            } else {
+              document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
+            }
+          });
+        });
+      }
+      chatMsgs.appendChild(d);
+    });
+    suppressRecord = false;
+    scrollChat();
+  }
+  function restoreChat(id){
+    var item = null;
+    loadHistory().forEach(function(h){ if (h.id === id) item = h; });
+    if (!item) return;
+    if (currentChat.id !== item.id) saveToHistory(currentChat);
+    currentChat = cloneChat(item);
+    currentChat.ended = false;
+    renderMessages(currentChat);
+    applyEndedState();
+    persistCurrent();
+    var panel = document.getElementById("chatHistory");
+    panel.hidden = true;
+    document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
+  }
+  function formatWhen(ts){
+    try {
+      return new Date(ts).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+    } catch (e) { return ""; }
+  }
+  function renderHistory(){
+    var list = document.getElementById("historyList");
+    if (!list) return;
+    var history = loadHistory();
+    list.innerHTML = "";
+    document.getElementById("clearHistoryBtn").disabled = !history.length;
+    if (!history.length){
+      var empty = document.createElement("div");
+      empty.className = "history-empty";
+      empty.textContent = "No past chats yet. Ask the agent something, then tap New chat or End chat — it will be saved here.";
+      list.appendChild(empty);
+      return;
+    }
+    history.forEach(function(item){
+      var rowEl = document.createElement("div");
+      rowEl.className = "history-item";
+      var main = document.createElement("button");
+      main.type = "button"; main.className = "hi-main";
+      main.setAttribute("aria-label", "Restore chat: " + item.title);
+      var title = document.createElement("span");
+      title.className = "hi-title"; title.textContent = item.title || "Chat";
+      var meta = document.createElement("span");
+      meta.className = "hi-meta";
+      meta.textContent = formatWhen(item.updatedAt || item.createdAt) + " · " +
+        (item.messages ? item.messages.length : 0) + " messages" +
+        (item.id === currentChat.id ? " · current" : "");
+      main.appendChild(title); main.appendChild(meta);
+      main.addEventListener("click", function(){ restoreChat(item.id); });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "hi-del";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Delete chat: " + item.title);
+      del.addEventListener("click", function(){
+        storageSet(LS_HISTORY, loadHistory().filter(function(h){ return h.id !== item.id; }));
+        renderHistory();
+      });
+      rowEl.appendChild(main); rowEl.appendChild(del);
+      list.appendChild(rowEl);
+    });
+  }
+  function initChat(){
+    var saved = storageGet(LS_CURRENT);
+    if (saved && saved.messages && saved.messages.length){
+      currentChat = saved;
+      renderMessages(currentChat);
+      applyEndedState();
+    } else {
+      currentChat = freshChat();
+      applyEndedState();
+      showGreeting();
+      persistCurrent();
+    }
+    renderHistory();
+    document.getElementById("newChatBtn").addEventListener("click", startNewChat);
+    document.getElementById("startNewChatBtn").addEventListener("click", startNewChat);
+    document.getElementById("endChatBtn").addEventListener("click", endChat);
+    document.getElementById("historyBtn").addEventListener("click", function(){
+      var panel = document.getElementById("chatHistory");
+      panel.hidden = !panel.hidden;
+      this.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) renderHistory();
+    });
+    document.getElementById("clearHistoryBtn").addEventListener("click", function(){
+      storageSet(LS_HISTORY, []);
+      renderHistory();
+    });
+  }
+
   function scrollChat(){ chatMsgs.scrollTop = chatMsgs.scrollHeight; }
   function addUser(text){
     var d = document.createElement("div");
     d.className = "msg user"; d.textContent = text;
     chatMsgs.appendChild(d); scrollChat();
+    recordMessage("user", text);
   }
-  function addAgent(html){
+  function addAgent(html, record){
     var d = document.createElement("div");
     d.className = "msg agent"; d.innerHTML = html;
     chatMsgs.appendChild(d); scrollChat();
+    if (record !== false) recordMessage("agent", html);
     return d;
   }
 
@@ -1068,6 +1509,28 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       wireActions(addAgent(htmlIn), ticker, ind);
       return;
     }
+    var cat = CATALOG[ticker];
+    if (cat){
+      var catTv = cat.tv || ticker;
+      loadLive(ticker, catTv, cat.name);
+      var htmlCat =
+        '<div class="answer-title"><span class="ticker">' + esc(ticker) + '</span>' +
+        '<span class="badge nocall">No call yet</span></div>' +
+        '<p><strong>' + esc(cat.name) + ' — ' + esc(cat.sector) + '.</strong> It’s in the category browser, but it has no ranked Buy/Watch/Avoid call in the agent’s ' + BRIEF_DATE + ' brief, so I won’t invent an entry or target. Its live chart and latest news are loaded in the panel — that’s the current price.</p>' +
+        '<div class="answer-rows">' +
+        row("Brief coverage", "No call in the " + BRIEF_DATE + " brief — live price is in the panel") +
+        row("1 · Trend", "Is it above its rising 50/200-day averages, or falling into support?") +
+        row("2 · Earnings", "When does it report, and is guidance rising or being cut?") +
+        row("3 · Valuation", "What multiple are you paying vs. its history and sector peers?") +
+        row("4 · Catalyst", "Deal, product, index flow or sector momentum — or just a headline spike?") +
+        row("Entry plan", "None until a trigger fires — then staged entries with an invalidation level set before buying") +
+        row("Next step", "Check the live trend and headlines in the panel, size any trade with the calculator, or ask for a category like “show finance stocks”") +
+        '</div>' +
+        '<div class="answer-actions"><button type="button" data-act="chart">Open ' + esc(ticker) + ' live chart</button></div>' +
+        '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>';
+      wireActions(addAgent(htmlCat), ticker, {tv:catTv});
+      return;
+    }
     /* Unknown ticker/company: answer about exactly what was asked. */
     var symbol = ticker.replace(/\s+/g, "");
     loadLive(ticker, symbol, ticker);
@@ -1152,10 +1615,62 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       row("Entry plan", "“AVGO entry?”") +
       row("Indian stocks", "“hcl” or “What is the status of Infosys?” — live NSE chart/news (INR) plus a checklist") +
       row("Any ticker", "“PLTR” — I’ll load its live chart/news and a checklist") +
+      row("Categories", "“Show finance stocks”, “healthcare stocks”, “best AI stocks”, “India stocks”") +
       row("Buy list", "“What should I buy today?”") +
       row("Market", "“Market status today?”") +
       '</div>' +
       '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
+  }
+
+  function categoryAnswer(catId){
+    if (catId === "all"){
+      var chips = CATEGORIES.map(function(c){
+        return '<button type="button" data-cat="' + c.id + '">' + esc(c.label) + '</button>';
+      }).join("");
+      var nodeAll = addAgent(
+        '<p><strong>Browse by category</strong> — you’re not limited to the default watchlist. Tap a category, or scroll to the <a href="#categories" style="color:var(--green)">category browser</a> and tap any stock:</p>' +
+        '<div class="answer-cat-chips">' + chips + '</div>' +
+        '<p style="margin-top:11px">Or just type any ticker or company name — “JPM”, “Visa”, “hcl” — and I’ll answer about that stock.</p>' +
+        '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
+      wireCategoryChips(nodeAll);
+      return;
+    }
+    var cat = categoryById(catId);
+    if (!cat){ helpAnswer(); return; }
+    var rowsHtml = cat.stocks.map(function(t){
+      var info = CATALOG[t] || infoFor(t) || {name:t};
+      var st = stanceFor(t);
+      return '<div class="cat-answer-row"><span class="ca-ticker">' + esc(t) + '</span>' +
+        '<span class="ca-name">' + esc(info.name) + '</span>' +
+        '<span class="badge ' + st.cls + '">' + esc(st.label) + '</span></div>';
+    }).join("");
+    var chipsHtml = cat.stocks.map(function(t){
+      return '<button type="button" data-stock="' + esc(t) + '" aria-label="Ask about ' + esc(t) + '">' + esc(t) + '</button>';
+    }).join("");
+    var node = addAgent(
+      '<p><strong>' + esc(cat.label) + ' stocks</strong> — stance from the ' + BRIEF_DATE + ' brief where it has a call; “No call yet” means live panel + checklist, no invented target.</p>' +
+      '<div class="cat-answer-list">' + rowsHtml + '</div>' +
+      '<p style="margin-top:11px">Tap a ticker for its full status, live chart and news — or type any stock name:</p>' +
+      '<div class="answer-cat-chips">' + chipsHtml + '</div>' +
+      '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
+    wireCategoryChips(node);
+  }
+  function wireCategoryChips(node){
+    node.querySelectorAll("button[data-stock]").forEach(function(btn){
+      btn.addEventListener("click", function(){ askAboutStock(btn.getAttribute("data-stock"), false); });
+    });
+    node.querySelectorAll("button[data-cat]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var c = categoryById(btn.getAttribute("data-cat"));
+        if (c) ask("Show " + c.label.replace(/^[^\w]+/, "") + " stocks");
+      });
+    });
+  }
+  function askAboutStock(ticker, scroll){
+    var info = CATALOG[ticker] || infoFor(ticker);
+    var name = info ? info.name : ticker;
+    if (scroll) document.getElementById("ask").scrollIntoView({behavior:"smooth"});
+    ask("What's the current status of " + ticker + " (" + name + ")?");
   }
 
   function summaryFor(ticker){
@@ -1163,15 +1678,16 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     if (k) return k.status + " · brief " + k.price + " · entry: " + k.entry + " · target " + k.target + " · max " + k.size;
     if (w) return "Watch — no buy call yet · " + w.note;
     if (ind) return "Watch — no call in the current US brief · " + ind.tv + ", prices in INR · check trend vs 50/200 DMA, earnings/guidance and valuation before any entry";
+    if (CATALOG[ticker]) return "No call yet in the current brief · " + CATALOG[ticker].name + " (" + CATALOG[ticker].sector + ") · live panel + trend/earnings/valuation checklist, no invented target";
     return "Not in the current brief/watchlist · run the trend/earnings/valuation/catalyst checklist against its live chart and news";
   }
 
   function answer(q){
-    var tickers = findTickers(q);
+    var tickers = findKnownTickers(q);
     var lower = q.toLowerCase();
     /* A named stock always wins: "should I buy hcl?" is about HCL, never
-       the ranked list and never a default stock. Buy-today/market
-       intents only apply when no stock was named. */
+       the ranked list and never a default stock. Category, buy-today and
+       market intents only apply when no stock was named. */
     if (tickers.length >= 2){
       var first = infoFor(tickers[0]);
       loadLive(tickers[0], tvFor(tickers[0]), first ? first.name : tickers[0]);
@@ -1186,8 +1702,12 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       return;
     }
     if (tickers.length >= 1){ stockAnswer(tickers[0]); return; }
+    var catId = findCategory(q);
+    if (catId){ categoryAnswer(catId); return; }
     if (/\b(buy|best|recommend|suggestion|picks?|invest)\b/.test(lower)){ rankedAnswer(); return; }
     if (/\b(market|index|indices|overall)\b/.test(lower)){ marketAnswer(); return; }
+    var unknown = unknownQuery(q);
+    if (unknown){ stockAnswer(unknown); return; }
     /* No stock detected: clarify with examples — never guess one. */
     helpAnswer();
   }
@@ -1196,9 +1716,10 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
   function ask(text){
     var q = (text || "").trim();
     if (!q || busy) return;
+    if (currentChat.ended) startNewChat();
     busy = true;
     addUser(q);
-    var typing = addAgent('<span class="typing" aria-label="Agent is thinking"><i></i><i></i><i></i></span>');
+    var typing = addAgent('<span class="typing" aria-label="Agent is thinking"><i></i><i></i><i></i></span>', false);
     setTimeout(function(){
       typing.remove();
       answer(q);
@@ -1216,26 +1737,88 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     chip.addEventListener("click", function(){ ask(chip.textContent); });
   });
 
-  addAgent('<p><strong>Hi — I’m the SignalDesk Agent.</strong> Ask me the current status of any stock — US or Indian, ticker or company name, any case, like <strong>“hcl”</strong>, <strong>“nvda”</strong> or <strong>“What is the status of Infosys?”</strong> — or tap a question below. I’ll answer about that stock and load its live chart and news beside my answer.</p>' +
-    '<p class="answer-disclaimer">' + esc(DISCLAIMER) + '</p>');
+  /* ---- Browse by category (Robinhood-style lists) ---- */
+  function renderCategories(){
+    var tabsEl = document.getElementById("catTabs");
+    var gridEl = document.getElementById("stockGrid");
+    var descEl = document.getElementById("catDesc");
+    var countEl = document.getElementById("catCount");
+    var emptyEl = document.getElementById("catEmpty");
+    var searchEl = document.getElementById("catSearch");
+    if (!tabsEl || !gridEl) return;
+    var activeId = "popular";
 
-  /* ---- Download this page as a standalone HTML file ---- */
-  function downloadSite(){
-    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-    var blob = new Blob([html], {type: "text/html"});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "signaldesk.html";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    function stockCard(ticker){
+      var info = CATALOG[ticker] || {name:ticker, sector:""};
+      var st = stanceFor(ticker);
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "stock-card";
+      card.setAttribute("data-ticker", ticker);
+      card.setAttribute("aria-label", "Ask the agent about " + ticker + " " + info.name);
+      card.innerHTML =
+        '<span class="sc-top"><span class="sc-ticker">' + esc(ticker) + '</span>' +
+        '<span class="badge ' + st.cls + '">' + esc(st.label) + '</span></span>' +
+        '<span class="sc-name">' + esc(info.name) + '</span>' +
+        '<span class="sc-sector">' + esc(info.sector) + '</span>' +
+        '<span class="sc-ask">Ask agent →</span>';
+      card.addEventListener("click", function(){ askAboutStock(ticker, true); });
+      return card;
+    }
+    function showStocks(tickers, desc, countText){
+      gridEl.innerHTML = "";
+      tickers.forEach(function(t){ gridEl.appendChild(stockCard(t)); });
+      descEl.textContent = desc;
+      countEl.textContent = countText;
+      emptyEl.hidden = tickers.length > 0;
+    }
+    function showCategory(cat){
+      activeId = cat.id;
+      tabsEl.querySelectorAll(".cat-tab").forEach(function(tab){
+        var on = tab.getAttribute("data-cat") === cat.id;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-selected", String(on));
+      });
+      showStocks(cat.stocks, cat.desc, cat.stocks.length + " stocks");
+    }
+    CATEGORIES.forEach(function(cat){
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "cat-tab";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("data-cat", cat.id);
+      tab.textContent = cat.label;
+      tab.addEventListener("click", function(){
+        searchEl.value = "";
+        showCategory(cat);
+      });
+      tabsEl.appendChild(tab);
+    });
+    searchEl.addEventListener("input", function(){
+      var q = searchEl.value.trim().toLowerCase();
+      if (!q){ showCategory(categoryById(activeId)); return; }
+      var seen = {}, results = [];
+      CATEGORIES.forEach(function(cat){
+        cat.stocks.forEach(function(t){
+          if (seen[t]) return;
+          var info = CATALOG[t] || {name:"", sector:""};
+          var hay = (t + " " + info.name + " " + info.sector + " " + cat.label).toLowerCase();
+          if (hay.indexOf(q) !== -1){ seen[t] = 1; results.push(t); }
+        });
+      });
+      tabsEl.querySelectorAll(".cat-tab").forEach(function(tab){
+        tab.classList.remove("active");
+        tab.setAttribute("aria-selected", "false");
+      });
+      showStocks(results,
+        results.length ? "Matching stocks across all categories — tap one to ask the agent about it." : "",
+        results.length + (results.length === 1 ? " result" : " results"));
+    });
+    showCategory(categoryById("popular"));
   }
-  var d1 = document.getElementById("downloadBtn");
-  var d2 = document.getElementById("downloadBtn2");
-  if (d1) d1.addEventListener("click", downloadSite);
-  if (d2) d2.addEventListener("click", downloadSite);
+  renderCategories();
+  initChat();
+
 })();
 </script>
 </body>

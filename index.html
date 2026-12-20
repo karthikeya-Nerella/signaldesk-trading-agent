@@ -28,8 +28,10 @@ button,input,select{min-height:40px;font:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
 /* ticker */
-.tickerbar{background:#05080f;border-bottom:1px solid var(--line);min-height:46px}
-.tradingview-widget-container{width:100%}
+.tickerbar{background:#05080f;border-bottom:1px solid var(--line);min-height:46px;overflow:hidden}
+.tickerbar .tradingview-widget-container{width:100%;height:46px;overflow:hidden}
+.tickerbar .tradingview-widget-container__widget{width:100%;height:100%}
+.tickerbar iframe{width:100%!important;height:100%!important;max-width:100%;display:block;border:0}
 .widget-fallback{color:var(--faint);font-size:13px;padding:14px 4px}
 
 /* header */
@@ -110,8 +112,9 @@ section{padding:44px 0 8px}
 .sym{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;min-height:42px}
 .sym:hover{color:var(--ink);border-color:var(--line2)}
 .sym.active{background:var(--green);border-color:var(--green);color:#04241a}
-.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:560px}
-#tv-chart{height:100%;width:100%}
+.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:520px}
+#tv-chart{height:100%;width:100%;overflow:hidden}
+#tv-chart iframe{width:100%!important;height:100%!important;max-width:100%;display:block;border:0}
 
 /* calculator */
 .calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:20px}
@@ -141,13 +144,22 @@ label.field input:focus{border-color:var(--green);outline:none}
 .deal .signal b{color:var(--green)} .deal .signal b.warn{color:var(--amber)} .deal .signal b.bad{color:var(--red)}
 
 /* widgets */
-.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.widget-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.widget-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;overflow:hidden}
 .widget-card h3{margin:0 0 4px;font-size:17px}
 .widget-card>p{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-.widget-card .tradingview-widget-container{height:480px}
 .widget-card.wide{grid-column:1/-1}
-.widget-card.wide .tradingview-widget-container{height:520px}
+/* Fixed-height frame: the TradingView iframe is locked inside it, so a
+   widget can never spill over the card below. The inner __widget div
+   needs an explicit height or the iframe's height:100% resolves against
+   auto and the widget sizes itself taller than the card. */
+.tv-frame{position:relative;width:100%;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.tv-frame .tradingview-widget-container,
+.tv-frame .tradingview-widget-container__widget{width:100%;height:100%}
+.tv-frame iframe{width:100%!important;height:100%!important;max-width:100%;display:block;border:0}
+.tv-news{height:520px}
+.tv-overview{height:480px}
+.tv-calendar{height:520px}
 
 /* how */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
@@ -178,8 +190,11 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
   .feeds,.steps,.calc-fields{grid-template-columns:1fr}
   .calc-out{grid-template-columns:1fr}
   .specs{grid-template-columns:1fr 1fr}
-  .chart-box{height:420px}
-  .widget-card .tradingview-widget-container{height:440px}
+  .chart-box{height:440px}
+  .widget-card{padding:14px}
+  .tv-news{height:500px}
+  .tv-overview{height:460px}
+  .tv-calendar{height:500px}
   .hero{padding-top:36px}
   .alloc-bar div{font-size:10.5px}
 }
@@ -192,7 +207,7 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
   <div class="tradingview-widget-container">
     <div class="tradingview-widget-container__widget"></div>
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {"symbols":[{"proName":"AMEX:SPY","title":"SPY"},{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NASDAQ:MSFT","title":"MSFT"},{"proName":"NASDAQ:AVGO","title":"AVGO"},{"proName":"NASDAQ:GOOGL","title":"GOOGL"},{"proName":"NASDAQ:META","title":"META"},{"proName":"NASDAQ:AMZN","title":"AMZN"},{"proName":"NASDAQ:CRWD","title":"CRWD"},{"proName":"NASDAQ:PANW","title":"PANW"},{"proName":"NYSE:NET","title":"NET"},{"proName":"NASDAQ:TSLA","title":"TSLA"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+    {"symbols":[{"proName":"AMEX:SPY","title":"SPY"},{"proName":"NASDAQ:QQQ","title":"QQQ"},{"proName":"NASDAQ:NVDA","title":"NVDA"},{"proName":"NASDAQ:MSFT","title":"MSFT"},{"proName":"NASDAQ:AVGO","title":"AVGO"},{"proName":"NASDAQ:GOOGL","title":"GOOGL"},{"proName":"NASDAQ:META","title":"META"},{"proName":"NASDAQ:AMZN","title":"AMZN"},{"proName":"NASDAQ:CRWD","title":"CRWD"},{"proName":"NASDAQ:PANW","title":"PANW"},{"proName":"NYSE:NET","title":"NET"},{"proName":"NASDAQ:TSLA","title":"TSLA"}],"showSymbolLogo":true,"isTransparent":false,"backgroundColor":"#05080f","displayMode":"adaptive","colorTheme":"dark","locale":"en"}
     </script>
   </div>
 </div>
@@ -469,31 +484,37 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
         <div class="widget-card">
           <h3>Market news</h3>
           <p>Latest stock-market headlines, updated live.</p>
-          <div class="tradingview-widget-container">
-            <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
-            {"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}
-            </script>
+          <div class="tv-frame tv-news">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+              {"feedMode":"all_symbols","isTransparent":false,"backgroundColor":"#0a0f1a","displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}
+              </script>
+            </div>
           </div>
         </div>
         <div class="widget-card">
           <h3>Market overview</h3>
           <p>Indices, stocks, futures, forex and crypto at a glance.</p>
-          <div class="tradingview-widget-container">
-            <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-            {"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","largeChartUrl":"","isTransparent":true,"showSymbolLogo":true,"showFloatingTooltip":false,"width":"100%","height":"100%","plotLineColorGrowing":"rgba(46,230,168,1)","plotLineColorFalling":"rgba(255,93,108,1)","gridLineColor":"rgba(38,54,90,0.4)","scaleFontColor":"rgba(157,176,204,1)","belowLineFillColorGrowing":"rgba(46,230,168,0.12)","belowLineFillColorFalling":"rgba(255,93,108,0.12)","belowLineFillColorGrowingBottom":"rgba(46,230,168,0)","belowLineFillColorFallingBottom":"rgba(255,93,108,0)","symbolActiveColor":"rgba(46,230,168,0.12)","tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},{"s":"FOREXCOM:DJI","d":"Dow 30"},{"s":"INDEX:VIX","d":"VIX"}],"originalTitle":"Indices"},{"title":"Watchlist","symbols":[{"s":"NASDAQ:NVDA","d":"NVIDIA"},{"s":"NASDAQ:MSFT","d":"Microsoft"},{"s":"NASDAQ:AVGO","d":"Broadcom"},{"s":"NASDAQ:CRWD","d":"CrowdStrike"},{"s":"NASDAQ:PANW","d":"Palo Alto Networks"},{"s":"NYSE:NET","d":"Cloudflare"}],"originalTitle":"Watchlist"}]}
-            </script>
+          <div class="tv-frame tv-overview">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+              {"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","largeChartUrl":"","isTransparent":false,"backgroundColor":"#0a0f1a","showSymbolLogo":true,"showFloatingTooltip":false,"width":"100%","height":"100%","plotLineColorGrowing":"rgba(46,230,168,1)","plotLineColorFalling":"rgba(255,93,108,1)","gridLineColor":"rgba(38,54,90,0.4)","scaleFontColor":"rgba(157,176,204,1)","belowLineFillColorGrowing":"rgba(46,230,168,0.12)","belowLineFillColorFalling":"rgba(255,93,108,0.12)","belowLineFillColorGrowingBottom":"rgba(46,230,168,0)","belowLineFillColorFallingBottom":"rgba(255,93,108,0)","symbolActiveColor":"rgba(46,230,168,0.12)","tabs":[{"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},{"s":"FOREXCOM:DJI","d":"Dow 30"},{"s":"INDEX:VIX","d":"VIX"}],"originalTitle":"Indices"},{"title":"Watchlist","symbols":[{"s":"NASDAQ:NVDA","d":"NVIDIA"},{"s":"NASDAQ:MSFT","d":"Microsoft"},{"s":"NASDAQ:AVGO","d":"Broadcom"},{"s":"NASDAQ:CRWD","d":"CrowdStrike"},{"s":"NASDAQ:PANW","d":"Palo Alto Networks"},{"s":"NYSE:NET","d":"Cloudflare"}],"originalTitle":"Watchlist"}]}
+              </script>
+            </div>
           </div>
         </div>
         <div class="widget-card wide">
           <h3>US economic calendar</h3>
           <p>Fed decisions, CPI/PCE, jobs and other releases that can reprice the whole list.</p>
-          <div class="tradingview-widget-container">
-            <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
-            {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us"}
-            </script>
+          <div class="tv-frame tv-calendar">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+              {"colorTheme":"dark","isTransparent":false,"backgroundColor":"#0a0f1a","width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us"}
+              </script>
+            </div>
           </div>
         </div>
       </div>

@@ -204,6 +204,12 @@ label.field input:focus{border-color:var(--green);outline:none}
 .live-empty{border:1px dashed var(--line2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--faint);font-size:14px;background:var(--bg2)}
 .tv-mini{height:250px;margin-bottom:12px}
 .tv-symbol-news{height:430px}
+.live-fallback{margin-top:12px;border:1px solid var(--line2);background:var(--bg2);border-radius:12px;padding:14px}
+.live-fallback p{margin:0 0 11px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.live-fallback p strong{color:var(--ink)}
+.live-fallback-actions{display:flex;gap:8px;flex-wrap:wrap}
+.live-fallback-actions a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;text-align:center}
+.live-fallback-actions a:hover{border-color:var(--green);color:var(--green)}
 @media (max-width:900px){.ask-grid{grid-template-columns:1fr}.chat-msgs{height:480px}}
 @media (max-width:560px){.chat-msgs{height:460px;padding:14px}.msg{max-width:96%}.answer-row{grid-template-columns:96px 1fr;gap:9px}.chat-form{padding:12px}.chips{padding:0 14px 12px}.live-panel{padding:14px}}
 
@@ -942,12 +948,22 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     var title = document.getElementById("liveTitle");
     var sub = document.getElementById("liveSub");
     var body = document.getElementById("liveBody");
+    /* NSE symbols are often blocked in TradingView embeds ("Permission
+       denied — only available on TradingView"), so for Indian stocks the
+       embedded mini chart tries the BSE equivalent (e.g. BSE:HCLTECH)
+       while the answer keeps referencing the NSE symbol. A fallback row
+       with direct TradingView / Google Finance links is always shown. */
+    var indian = /^NSE:/i.test(tvSymbol || "");
+    var nseSymbol = indian ? tvSymbol.split(":")[1].toUpperCase() : "";
+    var miniSymbol = indian ? "BSE:" + nseSymbol : tvSymbol;
     title.textContent = ticker + " — live status";
-    sub.textContent = "Live chart and latest " + label + " news from TradingView. This is the current price — the brief price in the answer is dated " + BRIEF_DATE + ".";
+    sub.textContent = indian
+      ? "Live " + label + " panel: the embedded chart tries BSE:" + nseSymbol + " (NSE embeds are often restricted), prices in INR (₹). The answer references NSE:" + nseSymbol + ". Use the buttons below the panel if the embed is blocked."
+      : "Live chart and latest " + label + " news from TradingView. This is the current price — the brief price in the answer is dated " + BRIEF_DATE + ".";
     body.innerHTML = "";
     body.appendChild(tvWidget("tv-mini",
       "https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js",
-      {symbol:tvSymbol, width:"100%", height:"100%", locale:"en", dateRange:"12M",
+      {symbol:miniSymbol, width:"100%", height:"100%", locale:"en", dateRange:"12M",
        colorTheme:"dark", isTransparent:false, backgroundColor:"#0a0f1a",
        autosize:true, largeChartUrl:""}));
     body.appendChild(tvWidget("tv-symbol-news",
@@ -955,6 +971,34 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
       {feedMode:"symbol", symbol:tvSymbol, isTransparent:false,
        backgroundColor:"#0a0f1a", displayMode:"regular", width:"100%",
        height:"100%", colorTheme:"dark", locale:"en"}));
+    if (indian){
+      var tvUrl = "https://www.tradingview.com/symbols/NSE-" + encodeURIComponent(nseSymbol) + "/";
+      var gfUrl = "https://www.google.com/finance/quote/" + encodeURIComponent(nseSymbol) + ":NSE";
+      var fallback = document.createElement("div");
+      fallback.className = "live-fallback";
+      var note = document.createElement("p");
+      var strong = document.createElement("strong");
+      strong.textContent = "NSE:" + nseSymbol + " — ";
+      note.appendChild(strong);
+      note.appendChild(document.createTextNode("If the embedded chart is restricted, open the live chart on TradingView or Google Finance:"));
+      var actions = document.createElement("div");
+      actions.className = "live-fallback-actions";
+      var tvLink = document.createElement("a");
+      tvLink.href = tvUrl;
+      tvLink.target = "_blank";
+      tvLink.rel = "noopener noreferrer";
+      tvLink.textContent = "Open NSE:" + nseSymbol + " on TradingView ↗";
+      var gfLink = document.createElement("a");
+      gfLink.href = gfUrl;
+      gfLink.target = "_blank";
+      gfLink.rel = "noopener noreferrer";
+      gfLink.textContent = "Open " + nseSymbol + " on Google Finance ↗";
+      actions.appendChild(tvLink);
+      actions.appendChild(gfLink);
+      fallback.appendChild(note);
+      fallback.appendChild(actions);
+      body.appendChild(fallback);
+    }
   }
 
   function stockAnswer(ticker){
@@ -1008,10 +1052,10 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
         '<div class="answer-title"><span class="ticker">' + esc(ind.name) + '</span>' +
         '<span class="badge watch">Watch — no call in current brief</span></div>' +
         '<p><strong>' + esc(ind.name) + ' (' + esc(ind.tv) + ') — status:</strong> ' + esc(ind.note) +
-        ' The agent’s ' + BRIEF_DATE + ' brief covers its US watchlist (NVDA, MSFT, AVGO, QQQ/SPY and peers), so there is no ranked Buy/Watch/Avoid call on ' + esc(ind.name) + ' yet — I won’t invent one. Its live NSE chart and news are loaded in the panel; NSE prices are in <strong>INR (₹)</strong>.</p>' +
+        ' The agent’s ' + BRIEF_DATE + ' brief covers its US watchlist (NVDA, MSFT, AVGO, QQQ/SPY and peers), so there is no ranked Buy/Watch/Avoid call on ' + esc(ind.name) + ' yet — I won’t invent one. Its live panel is loaded beside this answer (the embedded chart tries the BSE equivalent, since NSE embeds are often restricted); NSE prices are in <strong>INR (₹)</strong>. If the embedded chart is restricted, use the TradingView / Google Finance buttons under the panel.</p>' +
         '<div class="answer-rows">' +
         row("Brief coverage", "Not in the " + BRIEF_DATE + " US brief — no entry/target/invalidation call yet") +
-        row("Live price", "See the panel — NSE listing, priced in INR (₹)") +
+        row("Live price", "See the panel — " + ind.tv + " listing, priced in INR (₹); fallback links are under the panel") +
         row("1 · Trend", "Is it above its rising 50/200-day averages, or falling into support?") +
         row("2 · Earnings", "When does it report, and is guidance rising or being cut?") +
         row("3 · Valuation", "What multiple are you paying vs. its history and Indian peers?") +
@@ -1048,10 +1092,14 @@ footer .brand{font-weight:700;font-size:17px;color:var(--ink)}
     node.querySelectorAll("button[data-act]").forEach(function(btn){
       btn.addEventListener("click", function(){
         if (btn.getAttribute("data-act") === "chart"){
+          /* NSE embeds are often restricted — chart the BSE equivalent. */
+          var chartSymbol = /^NSE:/i.test(info.tv || "")
+            ? "BSE:" + info.tv.split(":")[1].toUpperCase()
+            : info.tv;
           symButtons.forEach(function(b){
-            b.classList.toggle("active", b.getAttribute("data-symbol") === info.tv);
+            b.classList.toggle("active", b.getAttribute("data-symbol") === chartSymbol);
           });
-          loadChart(info.tv);
+          loadChart(chartSymbol);
           document.getElementById("chart").scrollIntoView({behavior:"smooth"});
         } else if (btn.getAttribute("data-act") === "size" && info.calcEntry){
           entry.value = info.calcEntry;
